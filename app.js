@@ -94,7 +94,7 @@ async function init() {
     // Top left corner
     new CornerControl({
         position: "topleft",
-        text: "Ambassador Tour Campus Training",
+        text: "Ambassador Campus Tour Training",
     }).addTo(map);
     L.control.zoom({ position: "topleft" }).addTo(map); // Add the zoom control underneath the text
 
