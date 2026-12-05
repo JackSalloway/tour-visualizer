@@ -50,6 +50,16 @@ The `images` folder is also not stored in this repository and will need to be re
 3. Add your images to the relevant files.
 4. Replace the example content within the new `config.JSON` file to reflect your tour content.
 
+### Creating new tours
+
+The app allows for creating new tours on an image by using `Marker Placement Mode`. This changes how interacting with the map works, by enabling you to click it and place a stop.
+
+1. Open the app and click the map (or select it with tab targeting)
+2. Press the M key to toggle marker placement mode
+3. Click the map where the stop should be. A new stop will be created for you with the relevant lat and lng values.
+4. Once all stops have been created, click the `COPY JSON` button
+5. Finally, add the new array to the `stops` object in your `config.JSON` file
+
 ### How the config file is organised
 
 The file has two main parts:
