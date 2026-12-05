@@ -20,7 +20,7 @@
                         "selectedPath": "images/markers/selected/start.svg"
                     },
                     "image": {
-                        "path": "images/stops/start_example.jpg",
+                        "path": "images/stops/example_start.jpg",
                         "altText": ""
                     },
                     "text": [
@@ -62,6 +62,27 @@
                             "value": "Directions for the tour guide to follow to the next stop."
                         }
                     ]
+                },
+                {
+                    "id": 3,
+                    "name": "End - Example End Point",
+                    "approximateTime": "",
+                    "lat": 500,
+                    "lng": 800,
+                    "icon": {
+                        "unselectedPath": "images/markers/unselected/end.svg",
+                        "selectedPath": "images/markers/selected/end.svg"
+                    },
+                    "image": {
+                        "path": "images/stops/example_end.jpg",
+                        "altText": ""
+                    },
+                    "text": [
+                        {
+                            "type": "script",
+                            "value": "The script for the tour guide to read during the tour at this stop."
+                        }
+                    ]
                 }
             ]
         },
@@ -80,7 +101,7 @@
                         "selectedPath": "images/markers/selected/start.svg"
                     },
                     "image": {
-                        "path": "images/stops/start_example.jpg",
+                        "path": "images/stops/example_start.jpg",
                         "altText": ""
                     },
                     "text": [
@@ -120,6 +141,27 @@
                         {
                             "type": "information",
                             "value": "Directions for the tour guide to follow to the next stop."
+                        }
+                    ]
+                },
+                {
+                    "id": 3,
+                    "name": "End - Example End Point",
+                    "approximateTime": "",
+                    "lat": 500,
+                    "lng": 800,
+                    "icon": {
+                        "unselectedPath": "images/markers/unselected/end.svg",
+                        "selectedPath": "images/markers/selected/end.svg"
+                    },
+                    "image": {
+                        "path": "images/stops/example_end.jpg",
+                        "altText": ""
+                    },
+                    "text": [
+                        {
+                            "type": "script",
+                            "value": "The script for the tour guide to read during the tour at this stop."
                         }
                     ]
                 }
