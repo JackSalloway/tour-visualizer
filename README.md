@@ -72,3 +72,18 @@ The file has two main parts:
 | `name`          | The name of the tour. Displayed in the sidebar. The first tour in the list is selected by default                                   |
 | `routeFilePath` | An image of the route's tour lines. Displayed as an overlay on top of the map image. Should be the same dimensions as the map image |
 | `stops`         | The stops on the tour, in the order they are visited. Displayed as marker points on the map image                                   |
+
+#### stops
+
+| Field             | What it does                                                                                                                                                    |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`              | The unique identifier value applied to each stop along the tour. Starts at 1 and incremements for each stop                                                     |
+| `name`            | The stop title. Displayyed in the sidebar and when hovering over stop markers on the map                                                                        |
+| `approximateTime` | How much time should have elapsed from the start of the tour to a specific stop. Optional, leave it as "" to not display any text                               |
+| `lat`             | The Y coordinate for the position of the stop on the map. In pixels from the bottom left corner of the map image                                                |
+| `lng`             | The X coordinate for the position of the stop on the map. In pixels from the bottom left corner of the map image                                                |
+| `icon.selected`   | Paths to the selected icon for the stop. Must be an SVG. Leave as "" to use the default icon. Used to represent the current selected stop                       |
+| `icon.unselected` | Paths to the unselected icon for the stop. Must be an SVG. Leave as "" to use the default icon. Used to represent all currently unselected stops                |
+| `image.path`      | Path to the image for the stop. Leave as "" if there is no image                                                                                                |
+| `image.altText`   | Alternative text to give a short description of the image for screen-reader users.                                                                              |
+| `text`            | A list of text to display in the sidebar when the stop is selected. Informs the user of the script related to the stop and any information that might be useful |
