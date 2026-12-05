@@ -78,7 +78,7 @@ The file has two main parts:
 | Field             | What it does                                                                                                                                                    |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `id`              | The unique identifier value applied to each stop along the tour. Starts at 1 and incremements for each stop                                                     |
-| `name`            | The stop title. Displayyed in the sidebar and when hovering over stop markers on the map                                                                        |
+| `name`            | The stop title. Displayed in the sidebar and when hovering over stop markers on the map                                                                         |
 | `approximateTime` | How much time should have elapsed from the start of the tour to a specific stop. Optional, leave it as "" to not display any text                               |
 | `lat`             | The Y coordinate for the position of the stop on the map. In pixels from the bottom left corner of the map image                                                |
 | `lng`             | The X coordinate for the position of the stop on the map. In pixels from the bottom left corner of the map image                                                |
