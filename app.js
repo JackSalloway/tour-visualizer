@@ -312,8 +312,6 @@ async function init() {
     document.addEventListener("keydown", (e) => {
         if (e.key.toLowerCase() !== "r") return; // Early return if the key is not the r key
 
-        console.log("R key pressed");
-
         if (currentStop !== -1) {
             currentStop = -1;
             markerPlacementMode = false;
