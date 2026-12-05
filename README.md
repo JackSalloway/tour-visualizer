@@ -56,3 +56,11 @@ The file has two main parts:
 
 - `image`: the image of your tour.
 - `tours`: a list of tours. Each tour has a list of stops.
+
+#### image
+
+| Field      | What it does                          |
+| ---------- | ------------------------------------- |
+| `filePath` | Where the image of your map is stored |
+| `width`    | The width of the map in pixels        |
+| `height`   | The height of the map in pixels       |
