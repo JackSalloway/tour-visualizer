@@ -308,6 +308,19 @@ async function init() {
         }
     });
 
+    // Add document event listener
+    document.addEventListener("keydown", (e) => {
+        if (e.key.toLowerCase() !== "r") return; // Early return if the key is not the r key
+
+        console.log("R key pressed");
+
+        if (currentStop !== -1) {
+            currentStop = -1;
+            markerPlacementMode = false;
+            showPanel("welcome");
+        }
+    });
+
     // Add event listeners to the sidebar handle to allow the user to resize it
     const sidebarHandle = document.getElementById("resize-handle");
     // Pointer down event to initiate the resizing of the sidebar when the handle is clicked
