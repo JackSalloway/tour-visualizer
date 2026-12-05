@@ -64,3 +64,11 @@ The file has two main parts:
 | `filePath` | Where the image of your map is stored |
 | `width`    | The width of the map in pixels        |
 | `height`   | The height of the map in pixels       |
+
+#### tours
+
+| Field           | What it does                                                                                                                        |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `name`          | The name of the tour. Displayed in the sidebar. The first tour in the list is selected by default                                   |
+| `routeFilePath` | An image of the route's tour lines. Displayed as an overlay on top of the map image. Should be the same dimensions as the map image |
+| `stops`         | The stops on the tour, in the order they are visited. Displayed as marker points on the map image                                   |
