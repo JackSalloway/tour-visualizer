@@ -61,7 +61,9 @@ The app allows for creating new tours on an image by using `Marker Placement Mod
 
 ![Placing markers in Marker Placement Mode and copying the generated JSON](docs/adding%20markers%20and%20copying%20JSON.gif)
 
-5. Finally, add the new array to the `stops` object in your `config.JSON` file
+5. Finally, add the new copied array to the `stops` object in your `config.JSON` file
+
+![Replacing an array within the config file](docs/replacing%20a%20stop%20array%20in%20the%20config%20file.gif)
 
 ### How the config file is organised
 
