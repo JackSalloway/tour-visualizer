@@ -87,3 +87,12 @@ The file has two main parts:
 | `image.path`      | Path to the image for the stop. Leave as "" if there is no image                                                                                                |
 | `image.altText`   | Alternative text to give a short description of the image for screen-reader users.                                                                              |
 | `text`            | A list of text to display in the sidebar when the stop is selected. Informs the user of the script related to the stop and any information that might be useful |
+
+#### Text types
+
+Each stop can contain two different types of text - information and script. You can have as many as you like for any stop
+
+| Field   | What it does                                                                                                                                                 |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `type`  | The type of the text to be displayed - either `script` or `information`. Script is represented in white text, and information is green and slightly indented |
+| `value` | The value of the text. For example: the script to be read at this stop, or directions to the next one                                                        |
