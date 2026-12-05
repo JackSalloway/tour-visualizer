@@ -58,6 +58,9 @@ The app allows for creating new tours on an image by using `Marker Placement Mod
 2. Press the M key to toggle marker placement mode
 3. Click the map where the stop should be. A new stop will be created for you with the relevant lat and lng values.
 4. Once all stops have been created, click the `COPY JSON` button
+
+![Placing markers in Marker Placement Mode and copying the generated JSON](docs/adding%20markers%20and%20copying%20JSON.gif)
+
 5. Finally, add the new array to the `stops` object in your `config.JSON` file
 
 ### How the config file is organised
