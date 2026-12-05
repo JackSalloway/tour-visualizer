@@ -1,0 +1,129 @@
+{
+    "image": {
+        "filePath": "images/map.jpg",
+        "width": 3508,
+        "height": 2480
+    },
+    "tours": [
+        {
+            "name": "Example Tour - Tour 1",
+            "routeFilePath": "images/routes/example_tour_1_route_lines.png",
+            "stops": [
+                {
+                    "id": 1,
+                    "name": "Start - Example Meeting Point",
+                    "approximateTime": "",
+                    "lat": 1276,
+                    "lng": 2384,
+                    "icon": {
+                        "unselectedPath": "images/markers/unselected/start.svg",
+                        "selectedPath": "images/markers/selected/start.svg"
+                    },
+                    "image": {
+                        "path": "images/stops/start_example.jpg",
+                        "altText": ""
+                    },
+                    "text": [
+                        {
+                            "type": "information",
+                            "value": "Guidance for the tour guide only. This text will be displayed in a different colour and is slightly indented."
+                        },
+                        {
+                            "type": "script",
+                            "value": "The script for the tour guide to read during the tour at this stop."
+                        },
+                        {
+                            "type": "information",
+                            "value": "Directions for the tour guide to follow to the next stop."
+                        }
+                    ]
+                },
+                {
+                    "id": 2,
+                    "name": "Stop 1 - Example Stop 1",
+                    "approximateTime": "",
+                    "lat": 1098,
+                    "lng": 2198,
+                    "icon": {
+                        "unselectedPath": "images/markers/unselected/01.svg",
+                        "selectedPath": "images/markers/selected/01.svg"
+                    },
+                    "image": {
+                        "path": "images/stops/example_stop_1.jpg",
+                        "altText": ""
+                    },
+                    "text": [
+                        {
+                            "type": "script",
+                            "value": "The script for the tour guide to read during the tour at this stop."
+                        },
+                        {
+                            "type": "information",
+                            "value": "Directions for the tour guide to follow to the next stop."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Example Tour - Tour 2",
+            "routeFilePath": "images/routes/example_tour_2_route_lines.png",
+            "stops": [
+                {
+                    "id": 1,
+                    "name": "Start - Example Meeting Point",
+                    "approximateTime": "",
+                    "lat": 1274,
+                    "lng": 2389,
+                    "icon": {
+                        "unselectedPath": "images/markers/unselected/start.svg",
+                        "selectedPath": "images/markers/selected/start.svg"
+                    },
+                    "image": {
+                        "path": "images/stops/start_example.jpg",
+                        "altText": ""
+                    },
+                    "text": [
+                        {
+                            "type": "information",
+                            "value": "Guidance for the tour guide only. This text will be displayed in a different colour and is slightly indented."
+                        },
+                        {
+                            "type": "script",
+                            "value": "The script for the tour guide to read during the tour at this stop."
+                        },
+                        {
+                            "type": "information",
+                            "value": "Directions for the tour guide to follow to the next stop."
+                        }
+                    ]
+                },
+                {
+                    "id": 2,
+                    "name": "Stop 1 - Example Stop 1",
+                    "approximateTime": "",
+                    "lat": 1093,
+                    "lng": 1961,
+                    "icon": {
+                        "unselectedPath": "images/markers/unselected/01.svg",
+                        "selectedPath": "images/markers/selected/01.svg"
+                    },
+                    "image": {
+                        "path": "images/stops/example_stop_1.jpg",
+                        "altText": ""
+                    },
+                    "text": [
+                        {
+                            "type": "script",
+                            "value": "The script for the tour guide to read during the tour at this stop."
+                        },
+                        {
+                            "type": "information",
+                            "value": "Directions for the tour guide to follow to the next stop."
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
