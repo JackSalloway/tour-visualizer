@@ -167,7 +167,6 @@ table {
 }
 
 /* Map corners */
-
 .map-corner-text {
     font-family: Arial, sans-serif;
     font-size: 1rem;
@@ -197,6 +196,7 @@ table {
     background-color: var(--black);
     color: var(--white);
     font-family: Arial, sans-serif;
+    overflow-y: auto;
 }
 
 #resize-handle {
