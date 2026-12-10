@@ -164,6 +164,13 @@ async function init() {
         currentPanel = name;
     }
 
+    // Function to reset all the stop icons back to the unselected versions
+    function resetStopIcons() {
+        activeTourMarkers.forEach((marker, i) => {
+            marker.setIcon(getStopIcon(activeTour.stops[i], false));
+        });
+    }
+
     // Function to update the value of the sidebar when a marker is clicked, or the next stop button is clicked
     function updateSidebarContent(stopIndex) {
         currentStop = stopIndex; // Update the value of current stop
@@ -334,6 +341,7 @@ async function init() {
         if (currentStop !== -1 || markerPlacementMode) {
             if (markerPlacementMode) setMarkerPlacementMode(false); // Set marker placement mode to false
             currentStop = -1;
+            resetStopIcons();
             showPanel("welcome");
         }
     });
@@ -425,9 +433,7 @@ async function init() {
             currentStop = -1;
 
             // Set each markers icon to the unselected version
-            activeTourMarkers.forEach((marker, i) =>
-                marker.setIcon(getStopIcon(activeTour.stops[i], false)),
-            );
+            resetStopIcons();
 
             showPanel("end");
         } else updateSidebarContent(currentStop + 1);
