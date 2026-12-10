@@ -280,7 +280,14 @@ async function init() {
             };
         });
 
-        return JSON.stringify(placedMarkerData, null, 2); // Return the formatted JSON string with indentation
+        // Create the tour object to be printed in the sidebar
+        const tourData = {
+            name: "New Tour", // Placeholder name of the tour
+            routeFilePath: "", // Placeholder string that points to the location of this tours route image
+            stops: placedMarkerData, // The list of stops created above
+        };
+
+        return JSON.stringify(tourData, null, 4); // Return the formatted JSON string with indentation
     }
 
     // Allow the user to add markers by left clicking on the map when marker placement mode is enabled
