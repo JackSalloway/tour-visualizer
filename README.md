@@ -61,7 +61,7 @@ The app allows for creating new tours on an image by using `Marker Placement Mod
 
     ![Placing markers in Marker Placement Mode and copying the generated JSON](docs/adding%20markers%20and%20copying%20JSON.gif)
 
-5. Add the new copied array to the `tous` array in your `config.JSON` file as shown in the GIF below. You can run the file through a json checker to check the syntax is correct
+5. Add the new copied array to the `tours` array in your `config.JSON` file as shown in the GIF below. You can run the file through a json checker to check the syntax is correct
 
     ![Adding a new tour object to the tours array](docs/adding%20a%20new%20tour%20object%20to%20the%20tours%20array.gif)
 
