@@ -47,7 +47,7 @@ The `images` folder is also not stored in this repository and will need to be re
 
 1. Copy `config.example.JSON` and rename the copy to `config.JSON`.
 2. Create the file structure listed in the Project structure section.
-3. Add your images to the relevant files.
+3. Add your images to the relevant folders.
 4. Replace the example content within the new `config.JSON` file to reflect your tour content.
 
 ### Creating new tours
@@ -59,11 +59,13 @@ The app allows for creating new tours on an image by using `Marker Placement Mod
 3. Click the map where the stop should be. A new stop will be created for you with the relevant lat and lng values.
 4. Once all stops have been created, click the `COPY JSON` button
 
-![Placing markers in Marker Placement Mode and copying the generated JSON](docs/adding%20markers%20and%20copying%20JSON.gif)
+    ![Placing markers in Marker Placement Mode and copying the generated JSON](docs/adding%20markers%20and%20copying%20JSON.gif)
 
-5. Finally, add the new copied array to the `stops` object in your `config.JSON` file
+5. Add the new copied array to the `stops` array in your `config.JSON` file as shown in the GIF below. You can run the file through a json checker to check the syntax is correct
 
-![Replacing an array within the config file](docs/replacing%20a%20stop%20array%20in%20the%20config%20file.gif)
+    ![Replacing an array within the config file](docs/replacing%20a%20stop%20array%20in%20the%20config%20file.gif)
+
+6. Update the content values of the new array to render your tour information
 
 ### How the config file is organised
 
@@ -90,18 +92,18 @@ The file has two main parts:
 
 #### stops
 
-| Field             | What it does                                                                                                                                                    |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`              | The unique identifier value applied to each stop along the tour. Starts at 1 and incremements for each stop                                                     |
-| `name`            | The stop title. Displayed in the sidebar and when hovering over stop markers on the map                                                                         |
-| `approximateTime` | How much time should have elapsed from the start of the tour to a specific stop. Optional, leave it as "" to not display any text                               |
-| `lat`             | The Y coordinate for the position of the stop on the map. In pixels from the bottom left corner of the map image                                                |
-| `lng`             | The X coordinate for the position of the stop on the map. In pixels from the bottom left corner of the map image                                                |
-| `icon.selected`   | Paths to the selected icon for the stop. Must be an SVG. Leave as "" to use the default icon. Used to represent the current selected stop                       |
-| `icon.unselected` | Paths to the unselected icon for the stop. Must be an SVG. Leave as "" to use the default icon. Used to represent all currently unselected stops                |
-| `image.path`      | Path to the image for the stop. Leave as "" if there is no image                                                                                                |
-| `image.altText`   | Alternative text to give a short description of the image for screen-reader users                                                                               |
-| `text`            | A list of text to display in the sidebar when the stop is selected. Informs the user of the script related to the stop and any information that might be useful |
+| Field                 | What it does                                                                                                                                                    |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`                  | The unique identifier value applied to each stop along the tour. Starts at 1 and increments for each stop                                                       |
+| `name`                | The stop title. Displayed in the sidebar and when hovering over stop markers on the map                                                                         |
+| `approximateTime`     | How much time should have elapsed from the start of the tour to a specific stop. Optional, leave it as "" to not display any text                               |
+| `lat`                 | The Y coordinate for the position of the stop on the map. In pixels from the bottom left corner of the map image                                                |
+| `lng`                 | The X coordinate for the position of the stop on the map. In pixels from the bottom left corner of the map image                                                |
+| `icon.selectedPath`   | Paths to the selected icon for the stop. Must be an SVG. Leave as "" to use the default icon. Used to represent the current selected stop                       |
+| `icon.unselectedPath` | Paths to the unselected icon for the stop. Must be an SVG. Leave as "" to use the default icon. Used to represent all currently unselected stops                |
+| `image.path`          | Path to the image for the stop. Leave as "" if there is no image                                                                                                |
+| `image.altText`       | Alternative text to give a short description of the image for screen-reader users                                                                               |
+| `text`                | A list of text to display in the sidebar when the stop is selected. Informs the user of the script related to the stop and any information that might be useful |
 
 #### Text types
 
