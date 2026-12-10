@@ -63,6 +63,8 @@ The app allows for creating new tours on an image by using `Marker Placement Mod
 
 5. Add the new copied array to the `stops` array in your `config.JSON` file as shown in the GIF below. You can run the file through a json checker to check the syntax is correct
 
+    <img src="docs/adding%20a%20new%20tour%20object%20to%20the%20tours%20array.gif" alt="Adding a new tour object to the tours array in the config file" width=700>
+
     ![Adding a new tour object to the tours array](docs/adding%20a%20new%20tour%20object%20to%20the%20tours%20array.gif)
 
 6. Update the content values of the new array to render your tour information
