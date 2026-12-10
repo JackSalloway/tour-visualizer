@@ -111,9 +111,10 @@ async function init() {
         imageAlt: "University for the Creative Arts Logo",
     }).addTo(map);
 
-    // Create layer groups to store the route and stop markers and add them to the map
+    // Create layer groups to store the route, tour stop markers, and placed markers. placedMarkerLayer is not added to the map initially, the user toggles between it and the markerLayer
     const routeLayer = L.layerGroup().addTo(map);
     const markerLayer = L.layerGroup().addTo(map);
+    const placedMarkerLayer = L.layerGroup();
 
     // Load the tour data for the default tour
     loadTour(activeTour);
@@ -251,6 +252,26 @@ async function init() {
             buildPlacedMarkerJSON();
     }
 
+    // Function to toggle the value of markerPlacementMode. Also hides/shows the relevant layers depedning on the value of markerPlacementMode
+    function setMarkerPlacementMode(enabled) {
+        markerPlacementMode = enabled; // Toggle the value of markerPlacementMode
+
+        if (enabled) {
+            previousPanel = currentPanel;
+            showPanel("marker");
+            map.getContainer().style.cursor = "crosshair";
+            map.removeLayer(routeLayer); // Hide the tour route lines
+            map.removeLayer(markerLayer); // Hide the tour stops
+            map.addLayer(placedMarkerLayer); // Show the user placed markers
+        } else {
+            showPanel(previousPanel);
+            map.getContainer().style.cursor = "";
+            map.removeLayer(placedMarkerLayer); // Hide the placed markers
+            map.addLayer(routeLayer); // Show the tour route lines
+            map.addLayer(markerLayer); // Show the tour stops
+        }
+    }
+
     // Function to produce a JSON array with the values of placed markers
     function buildPlacedMarkerJSON() {
         // Map over the array to produce an array of formatted values for each marker
@@ -293,7 +314,7 @@ async function init() {
     // Allow the user to add markers by left clicking on the map when marker placement mode is enabled
     map.on("click", (e) => {
         if (!markerPlacementMode) return; // Do nothing if marker placement mode is not enabled
-        const marker = L.marker(e.latlng).addTo(map);
+        const marker = L.marker(e.latlng).addTo(placedMarkerLayer);
         placedMarkers.push(marker);
         renderPlacedMarkers(); // Update the sidebar content with the new list of markers
     });
@@ -301,17 +322,7 @@ async function init() {
     // Allow the user to toggle marker placement mode by pressing the M key
     map.on("keydown", (e) => {
         if (e.originalEvent.key.toLowerCase() === "m") {
-            markerPlacementMode = !markerPlacementMode; // toggle the value of markerPlacementMode
-
-            // Check if markerPlacement mode is enabled. Shows the marker panel if true, previous panel if false
-            if (markerPlacementMode) {
-                previousPanel = currentPanel;
-                showPanel("marker");
-                map.getContainer().style.cursor = "crosshair";
-            } else {
-                showPanel(previousPanel);
-                map.getContainer().style.cursor = "";
-            }
+            setMarkerPlacementMode(!markerPlacementMode); // Toggle marker placement mode
         }
     });
 
@@ -319,9 +330,10 @@ async function init() {
     document.addEventListener("keydown", (e) => {
         if (e.key.toLowerCase() !== "r") return; // Early return if the key is not the r key
 
-        if (currentStop !== -1) {
+        // Only return the the welcome page if a stop is selected or marker placement mode is enabled
+        if (currentStop !== -1 || markerPlacementMode) {
+            if (markerPlacementMode) setMarkerPlacementMode(false); // Set marker placement mode to false
             currentStop = -1;
-            markerPlacementMode = false;
             showPanel("welcome");
         }
     });
