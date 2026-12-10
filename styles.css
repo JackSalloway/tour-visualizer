@@ -412,7 +412,7 @@ table {
     align-items: center;
     gap: 0.75rem;
     font-family: Arial, sans-serif;
-    font-size: clamp(0.8rem, 0.8rem +1cqi, 1.2rem);
+    font-size: clamp(0.8rem, 0.8rem + 1cqi, 1.2rem);
     color: var(--white);
 }
 
