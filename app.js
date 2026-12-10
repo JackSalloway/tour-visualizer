@@ -65,7 +65,7 @@ async function init() {
     const maxSidebarWidth = window.innerWidth * 0.5; // Maximum width of the sidebar in pixels
 
     // Load the configuration data and use object destructuring to assign required data to variables
-    const { image, tours } = await loadConfig();
+    const { image, logo, tours } = await loadConfig();
 
     // Set the default tour to the first tour in the tours array
     activeTour = tours[0];
@@ -107,8 +107,8 @@ async function init() {
     // Top right corner
     new CornerControl({
         position: "topright",
-        imageSrc: "images/uni_logo.png",
-        imageAlt: "University for the Creative Arts Logo",
+        imageSrc: logo.filePath,
+        imageAlt: logo.altText,
     }).addTo(map);
 
     // Create layer groups to store the route, tour stop markers, and placed markers. placedMarkerLayer is not added to the map initially, the user toggles between it and the markerLayer

@@ -82,6 +82,13 @@ The file has two main parts:
 | `width`    | The width of the map in pixels        |
 | `height`   | The height of the map in pixels       |
 
+#### logo
+
+| Field      | What it does                                                                           |
+| ---------- | -------------------------------------------------------------------------------------- |
+| `filePath` | Where the your logo image is stored. Shown in the top right corner of the map          |
+| `altText`  | Alternative text to give a short description of the logo image for screen-reader users |
+
 #### tours
 
 | Field           | What it does                                                                                                                        |
@@ -102,7 +109,7 @@ The file has two main parts:
 | `icon.selectedPath`   | Paths to the selected icon for the stop. Must be an SVG. Leave as "" to use the default icon. Used to represent the current selected stop                       |
 | `icon.unselectedPath` | Paths to the unselected icon for the stop. Must be an SVG. Leave as "" to use the default icon. Used to represent all currently unselected stops                |
 | `image.path`          | Path to the image for the stop. Leave as "" if there is no image                                                                                                |
-| `image.altText`       | Alternative text to give a short description of the image for screen-reader users                                                                               |
+| `image.altText`       | Alternative text to give a short description of the stop image for screen-reader users                                                                          |
 | `text`                | A list of text to display in the sidebar when the stop is selected. Informs the user of the script related to the stop and any information that might be useful |
 
 #### Text types
