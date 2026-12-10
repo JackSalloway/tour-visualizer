@@ -9,8 +9,8 @@ project-folder/
 ├── index.html
 ├── styles.css
 ├── app.js
-├── config.JSON
-├── config.example.JSON
+├── config.json
+├── config.example.json
 ├── README.md
 ├── .gitignore
 └── images/
@@ -39,16 +39,16 @@ project-folder/
 
 ## Updating the tour content
 
-All the tour content exists in one file, `config.JSON`. This includes the map image, the tours, the stops and the text users will see. The tour content can be updated by managing this file.
+All the tour content exists in one file, `config.json`. This includes the map image, the tours, the stops and the text users will see. The tour content can be updated by managing this file.
 
 The `images` folder is also not stored in this repository and will need to be recreated when setting up the app. Refer to the Project structure section for guidance on file layout.
 
 ### First time set up
 
-1. Copy `config.example.JSON` and rename the copy to `config.JSON`.
+1. Copy `config.example.json` and rename the copy to `config.json`.
 2. Create the file structure listed in the Project structure section.
 3. Add your images to the relevant folders.
-4. Replace the example content within the new `config.JSON` file to reflect your tour content.
+4. Replace the example content within the new `config.json` file to reflect your tour content.
 
 ### Creating new tours
 
@@ -61,7 +61,7 @@ The app allows for creating new tours on an image by using `Marker Placement Mod
 
     ![Placing markers in Marker Placement Mode and copying the generated JSON](docs/adding%20markers%20and%20copying%20JSON.gif)
 
-5. Add the new copied array to the `tours` array in your `config.JSON` file as shown in the GIF below. You can run the file through a json checker to check the syntax is correct
+5. Add the new copied array to the `tours` array in your `config.json` file as shown in the GIF below. You can run the file through a json checker to check the syntax is correct
 
     ![Adding a new tour object to the tours array](docs/adding%20a%20new%20tour%20object%20to%20the%20tours%20array.gif)
 
