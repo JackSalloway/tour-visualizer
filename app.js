@@ -343,6 +343,12 @@ async function init() {
             currentStop = -1;
             resetStopIcons();
             showPanel("welcome");
+
+            // Return the map back to the centre of the map container
+            map.flyTo([image.height / 2, image.width / 2], -2, {
+                animate: true,
+                duration: 1,
+            });
         }
     });
 
