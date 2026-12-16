@@ -59,6 +59,45 @@ function resetStopIcons(markers, stops) {
     });
 }
 
+// Function to produce a JSON array with the values of placed markers
+function buildPlacedMarkerJSON(placedMarkers) {
+    // Map over the array to produce an array of formatted values for each marker
+    const placedMarkerData = placedMarkers.map((marker, index) => {
+        const { lat, lng } = marker.getLatLng(); // Get marker location values
+        return {
+            id: index + 1, // Assign a unique ID
+            name: `Stop ${index + 1}`, // Assign a basic name
+            approximateTime: "", // Placeholder for the approximate time value
+            lat: lat, // Assign the lat value
+            lng: lng, // Assign the lng value
+            icon: {
+                unselectedPath: "", // Placeholder string that points to the location of the unselected icon variant
+                selectedPath: "", // Placeholder string that points to the location of the selected icon variant
+            },
+            image: {
+                path: "", // Placeholder string that points to the location of the image
+                altText: "", // Placeholder string to describe the images alternative text
+            },
+            // Placeholder array of objects, containing a type and value property. These type values will be used to distinguish between scripts and information
+            text: [
+                {
+                    type: "",
+                    value: "",
+                },
+            ],
+        };
+    });
+
+    // Create the tour object to be printed in the sidebar
+    const tourData = {
+        name: "New Tour", // Placeholder name of the tour
+        routeFilePath: "", // Placeholder string that points to the location of this tours route image
+        stops: placedMarkerData, // The list of stops created above
+    };
+
+    return JSON.stringify(tourData, null, 4); // Return the formatted JSON string with indentation
+}
+
 // Function to initialize the application after the configuration data has been loaded
 async function init() {
     const state = {
@@ -261,7 +300,7 @@ async function init() {
     // Function to update the sidebar content when marker placement mode is enabled. Called when a marker is added to the map
     function renderPlacedMarkers() {
         document.getElementById("placed-markers-json").value =
-            buildPlacedMarkerJSON();
+            buildPlacedMarkerJSON(state.placedMarkers);
     }
 
     // Function to toggle the value of markerPlacementMode. Also hides/shows the relevant layers depedning on the value of markerPlacementMode
@@ -282,45 +321,6 @@ async function init() {
             map.addLayer(routeLayer); // Show the tour route lines
             map.addLayer(markerLayer); // Show the tour stops
         }
-    }
-
-    // Function to produce a JSON array with the values of placed markers
-    function buildPlacedMarkerJSON() {
-        // Map over the array to produce an array of formatted values for each marker
-        const placedMarkerData = state.placedMarkers.map((marker, index) => {
-            const { lat, lng } = marker.getLatLng(); // Get marker location values
-            return {
-                id: index + 1, // Assign a unique ID
-                name: `Stop ${index + 1}`, // Assign a basic name
-                approximateTime: "", // Placeholder for the approximate time value
-                lat: lat, // Assign the lat value
-                lng: lng, // Assign the lng value
-                icon: {
-                    unselectedPath: "", // Placeholder string that points to the location of the unselected icon variant
-                    selectedPath: "", // Placeholder string that points to the location of the selected icon variant
-                },
-                image: {
-                    path: "", // Placeholder string that points to the location of the image
-                    altText: "", // Placeholder string to describe the images alternative text
-                },
-                // Placeholder array of objects, containing a type and value property. These type values will be used to distinguish between scripts and information
-                text: [
-                    {
-                        type: "",
-                        value: "",
-                    },
-                ],
-            };
-        });
-
-        // Create the tour object to be printed in the sidebar
-        const tourData = {
-            name: "New Tour", // Placeholder name of the tour
-            routeFilePath: "", // Placeholder string that points to the location of this tours route image
-            stops: placedMarkerData, // The list of stops created above
-        };
-
-        return JSON.stringify(tourData, null, 4); // Return the formatted JSON string with indentation
     }
 
     // Allow the user to add markers by left clicking on the map when marker placement mode is enabled
@@ -457,7 +457,9 @@ async function init() {
 
     const copyJSONButton = document.getElementById("copy-json-button");
     copyJSONButton.addEventListener("click", async () => {
-        await navigator.clipboard.writeText(buildPlacedMarkerJSON());
+        await navigator.clipboard.writeText(
+            buildPlacedMarkerJSON(state.placedMarkers),
+        );
         copyJSONButton.textContent = "Copied!";
         setTimeout(() => (copyJSONButton.textContent = "Copy JSON"), 1500);
     });
