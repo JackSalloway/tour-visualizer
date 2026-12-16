@@ -32,6 +32,8 @@ An interactive web application for tour guide training. Partitions the screen in
 
 ## Project structure
 
+The `project-folder/` shown below is the project root, the folder that is served when the app is hosted.
+
 Only the following files are needed to run the app:
 
 ```text
@@ -68,7 +70,7 @@ project-folder/
 
 1. Download the project from this repository
 2. Copy `config.example.json` and rename the copy to `config.json`.
-3. Create the file structure listed in the Project structure section.
+3. Create the file structure listed in the Project structure section inside the project root.
 4. Add your images and marker SVGs to the relevant folders.
 5. Replace the example content within the new `config.json` file to reflect your tour content.
 
@@ -82,7 +84,7 @@ The app loads `config.json` using `fetch()` so it needs a local web server to fu
 
 ### Hosting on existing infrastructure
 
-1. Create a new folder for the app on the existing website
+1. Create a new folder for the app on the existing website. This serves as the project root
 2. Upload the following into the new folder, keeping the same layout shown in the project structure section:
     - `index.html`
     - `styles.css`
@@ -92,7 +94,7 @@ The app loads `config.json` using `fetch()` so it needs a local web server to fu
 
 ## Updating the tour content
 
-All the tour content exists in one file, `config.json`. This includes the map image, the tours, the stops and the text users will see. The tour content can be updated by managing this file.
+All the tour content exists in one file, `config.json`. This includes the map image, the tours, the stops and the text users will see. The tour content can be updated by managing this file. All file paths in `config.json` should be relative to the project root, for example `images/map.jpg`.
 
 ### Creating new tours
 
