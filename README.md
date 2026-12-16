@@ -48,18 +48,36 @@ project-folder/
         └── example_end.jpg
 ```
 
+## First time set up
+
+1. Copy `config.example.json` and rename the copy to `config.json`.
+2. Create the file structure listed in the Project structure section.
+3. Add your images and marker SVGs to the relevant folders.
+4. Replace the example content within the new `config.json` file to reflect your tour content.
+
+### Running the app locally
+
+The app loads `config.json` using `fetch()` so will need a local web server to function as intended. You can use the Live Server VS Code extension to do this.
+
+1. Install the Live Server extension in VS Code
+2. Open the project folder in VS Code
+3. Right-click `index.html` and select `Open with Live Server`
+
+### Hosting on existing infrastructure
+
+1. Create a new folder for the app on the existing website
+2. Upload the following into the new folder, keeping the same layout shown in the project structure section:
+    - `index.html`
+    - `styles.css`
+    - `app.js`
+    - `config.json`
+    - the full `images/` folder, including all sub folders
+
 ## Updating the tour content
 
 All the tour content exists in one file, `config.json`. This includes the map image, the tours, the stops and the text users will see. The tour content can be updated by managing this file.
 
 The `images` folder is also not stored in this repository and will need to be recreated when setting up the app. Refer to the Project structure section for guidance on file layout.
-
-### First time set up
-
-1. Copy `config.example.json` and rename the copy to `config.json`.
-2. Create the file structure listed in the Project structure section.
-3. Add your images to the relevant folders.
-4. Replace the example content within the new `config.json` file to reflect your tour content.
 
 ### Creating new tours
 
