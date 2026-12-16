@@ -45,6 +45,13 @@ function getStopIcon(stop, selected) {
     });
 }
 
+// Function to hide all panels except the currently selected one
+function showPanel(name, panels, state) {
+    Object.values(panels).forEach((panel) => (panel.hidden = true));
+    panels[name].hidden = false;
+    state.currentPanel = name;
+}
+
 // Function to initialize the application after the configuration data has been loaded
 async function init() {
     const state = {
@@ -155,16 +162,9 @@ async function init() {
             // Attach a click event listener to update the sidebar when the marker is clicked
             marker.on("click", () => {
                 updateSidebarContent(index);
-                showPanel("tour");
+                showPanel("tour", panels, state);
             });
         });
-    }
-
-    // Function to hide all panels except the currently selected one
-    function showPanel(name) {
-        Object.values(panels).forEach((panel) => (panel.hidden = true));
-        panels[name].hidden = false;
-        state.currentPanel = name;
     }
 
     // Function to reset all the stop icons back to the unselected versions
@@ -270,13 +270,13 @@ async function init() {
 
         if (enabled) {
             state.previousPanel = state.currentPanel;
-            showPanel("marker");
+            showPanel("marker", panels, state);
             map.getContainer().style.cursor = "crosshair";
             map.removeLayer(routeLayer); // Hide the tour route lines
             map.removeLayer(markerLayer); // Hide the tour stops
             map.addLayer(placedMarkerLayer); // Show the user placed markers
         } else {
-            showPanel(state.previousPanel);
+            showPanel(state.previousPanel, panels, state);
             map.getContainer().style.cursor = "";
             map.removeLayer(placedMarkerLayer); // Hide the placed markers
             map.addLayer(routeLayer); // Show the tour route lines
@@ -347,7 +347,7 @@ async function init() {
             if (state.markerPlacementMode) setMarkerPlacementMode(false); // Set marker placement mode to false
             state.currentStop = -1;
             resetStopIcons();
-            showPanel("welcome");
+            showPanel("welcome", panels, state);
 
             // Return the map back to the centre of the map container
             map.flyTo([image.height / 2, image.width / 2], -2, {
@@ -424,7 +424,7 @@ async function init() {
     const startTourButton = document.getElementById("start-tour-button");
     startTourButton.addEventListener("click", (e) => {
         updateSidebarContent(0);
-        showPanel("tour");
+        showPanel("tour", panels, state);
     });
 
     const previousStopButton = document.getElementById("previous-stop-button");
@@ -446,13 +446,13 @@ async function init() {
             // Set each markers icon to the unselected version
             resetStopIcons();
 
-            showPanel("end");
+            showPanel("end", panels, state);
         } else updateSidebarContent(state.currentStop + 1);
     });
 
     const endTourButton = document.getElementById("end-tour-button");
     endTourButton.addEventListener("click", (e) => {
-        showPanel("welcome");
+        showPanel("welcome", panels, state);
     });
 
     const copyJSONButton = document.getElementById("copy-json-button");
