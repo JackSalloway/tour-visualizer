@@ -495,7 +495,17 @@ async function init() {
         sidebarHandle.releasePointerCapture(e.pointerId); // Release the pointer capture
         sidebarHandle.classList.remove("dragging"); // Update styles
         document.body.style.userSelect = ""; // Allow the user to select text
-        map.fitBounds(bounds, { animate: true }); // Fit the map to the bounds of the image overlay (sets the map back to the centre of its container)
+
+        // Check if a stop is selected
+        if (state.currentStop !== -1) {
+            // Centre the map container on the current stop
+            const currentStopData = state.activeTour.stops[state.currentStop];
+            map.panTo([currentStopData.lat, currentStopData.lng], {
+                animate: true,
+            });
+        } else {
+            map.fitBounds(bounds, { animate: true }); // Fit the map to the bounds of the image overlay (sets the map back to the centre of its container)
+        }
     });
 }
 
