@@ -53,7 +53,7 @@ async function init() {
         currentStop: -1, // State to store the current stop index. -1 = no stop selected
         currentPanel: "welcome", // State to store the current panel key
         previousPanel: "welcome", // State to store the previous panel key
-        activeTour, // State to store a reference to the current tour object
+        activeTour: null, // State to store a reference to the current tour object
         activeTourMarkers: [], // State to store references to the markers for the active tour
     };
 
@@ -71,7 +71,7 @@ async function init() {
     const { image, logo, tours } = await loadConfig();
 
     // Set the default tour to the first tour in the tours array
-    activeTour = tours[0];
+    state.activeTour = tours[0];
 
     // Create an array of coordinates representing the boundaries of the map and store in a variable
     const bounds = [
@@ -120,13 +120,13 @@ async function init() {
     const placedMarkerLayer = L.layerGroup();
 
     // Load the tour data for the default tour
-    loadTour(activeTour);
+    loadTour(state.activeTour);
 
     // Function to load the tour data for the tour provided as an argument
     function loadTour(tour) {
-        activeTour = tour;
-        activeTourMarkers = [];
-        currentStop = -1; // Reset the stop index when the tour is updated
+        state.activeTour = tour;
+        state.activeTourMarkers = [];
+        state.currentStop = -1; // Reset the stop index when the tour is updated
 
         // Clear the route and marker layers
         routeLayer.clearLayers();
@@ -144,7 +144,7 @@ async function init() {
             }).addTo(markerLayer);
 
             // Update the activeTourMarkers array with the new marker
-            activeTourMarkers.push(marker);
+            state.activeTourMarkers.push(marker);
 
             // Attach a tooltip to the marker - effectively acts as mouseover and mouseout events in one
             marker.bindTooltip(`<strong>${stop.name}</strong>`, {
@@ -164,26 +164,28 @@ async function init() {
     function showPanel(name) {
         Object.values(panels).forEach((panel) => (panel.hidden = true));
         panels[name].hidden = false;
-        currentPanel = name;
+        state.currentPanel = name;
     }
 
     // Function to reset all the stop icons back to the unselected versions
     function resetStopIcons() {
-        activeTourMarkers.forEach((marker, i) => {
-            marker.setIcon(getStopIcon(activeTour.stops[i], false));
+        state.activeTourMarkers.forEach((marker, i) => {
+            marker.setIcon(getStopIcon(state.activeTour.stops[i], false));
         });
     }
 
     // Function to update the value of the sidebar when a marker is clicked, or the next stop button is clicked
     function updateSidebarContent(stopIndex) {
-        currentStop = stopIndex; // Update the value of current stop
+        state.currentStop = stopIndex; // Update the value of current stop
 
         // Set each markers icon, setting the current stops icon as its selected version
-        activeTourMarkers.forEach((marker, i) => {
-            marker.setIcon(getStopIcon(activeTour.stops[i], i === currentStop));
+        state.activeTourMarkers.forEach((marker, i) => {
+            marker.setIcon(
+                getStopIcon(state.activeTour.stops[i], i === state.currentStop),
+            );
         });
 
-        const currentStopData = activeTour.stops[stopIndex];
+        const currentStopData = state.activeTour.stops[stopIndex];
         const tourInformationContainer = document.getElementById(
             "tour-information-container",
         );
@@ -264,17 +266,17 @@ async function init() {
 
     // Function to toggle the value of markerPlacementMode. Also hides/shows the relevant layers depedning on the value of markerPlacementMode
     function setMarkerPlacementMode(enabled) {
-        markerPlacementMode = enabled; // Toggle the value of markerPlacementMode
+        state.markerPlacementMode = enabled; // Toggle the value of markerPlacementMode
 
         if (enabled) {
-            previousPanel = currentPanel;
+            state.previousPanel = state.currentPanel;
             showPanel("marker");
             map.getContainer().style.cursor = "crosshair";
             map.removeLayer(routeLayer); // Hide the tour route lines
             map.removeLayer(markerLayer); // Hide the tour stops
             map.addLayer(placedMarkerLayer); // Show the user placed markers
         } else {
-            showPanel(previousPanel);
+            showPanel(state.previousPanel);
             map.getContainer().style.cursor = "";
             map.removeLayer(placedMarkerLayer); // Hide the placed markers
             map.addLayer(routeLayer); // Show the tour route lines
@@ -285,7 +287,7 @@ async function init() {
     // Function to produce a JSON array with the values of placed markers
     function buildPlacedMarkerJSON() {
         // Map over the array to produce an array of formatted values for each marker
-        const placedMarkerData = placedMarkers.map((marker, index) => {
+        const placedMarkerData = state.placedMarkers.map((marker, index) => {
             const { lat, lng } = marker.getLatLng(); // Get marker location values
             return {
                 id: index + 1, // Assign a unique ID
@@ -323,16 +325,16 @@ async function init() {
 
     // Allow the user to add markers by left clicking on the map when marker placement mode is enabled
     map.on("click", (e) => {
-        if (!markerPlacementMode) return; // Do nothing if marker placement mode is not enabled
+        if (!state.markerPlacementMode) return; // Do nothing if marker placement mode is not enabled
         const marker = L.marker(e.latlng).addTo(placedMarkerLayer);
-        placedMarkers.push(marker);
+        state.placedMarkers.push(marker);
         renderPlacedMarkers(); // Update the sidebar content with the new list of markers
     });
 
     // Allow the user to toggle marker placement mode by pressing the M key
     map.on("keydown", (e) => {
         if (e.originalEvent.key.toLowerCase() === "m") {
-            setMarkerPlacementMode(!markerPlacementMode); // Toggle marker placement mode
+            setMarkerPlacementMode(!state.markerPlacementMode); // Toggle marker placement mode
         }
     });
 
@@ -341,9 +343,9 @@ async function init() {
         if (e.key.toLowerCase() !== "r") return; // Early return if the key is not the r key
 
         // Only return the the welcome page if a stop is selected or marker placement mode is enabled
-        if (currentStop !== -1 || markerPlacementMode) {
-            if (markerPlacementMode) setMarkerPlacementMode(false); // Set marker placement mode to false
-            currentStop = -1;
+        if (state.currentStop !== -1 || state.markerPlacementMode) {
+            if (state.markerPlacementMode) setMarkerPlacementMode(false); // Set marker placement mode to false
+            state.currentStop = -1;
             resetStopIcons();
             showPanel("welcome");
 
@@ -427,25 +429,25 @@ async function init() {
 
     const previousStopButton = document.getElementById("previous-stop-button");
     previousStopButton.addEventListener("click", (e) => {
-        if (currentStop > 0) updateSidebarContent(currentStop - 1);
+        if (state.currentStop > 0) updateSidebarContent(state.currentStop - 1);
     });
 
     const nextStopButton = document.getElementById("next-stop-button");
     nextStopButton.addEventListener("click", (e) => {
         // Check if the tour is over
-        if (currentStop === activeTour.stops.length - 1) {
+        if (state.currentStop === state.activeTour.stops.length - 1) {
             map.flyTo([image.height / 2, image.width / 2], -2, {
                 animate: true,
                 duration: 1,
             });
 
-            currentStop = -1;
+            state.currentStop = -1;
 
             // Set each markers icon to the unselected version
             resetStopIcons();
 
             showPanel("end");
-        } else updateSidebarContent(currentStop + 1);
+        } else updateSidebarContent(state.currentStop + 1);
     });
 
     const endTourButton = document.getElementById("end-tour-button");
