@@ -63,44 +63,7 @@ function resetStopIcons(markers, stops) {
     });
 }
 
-// Function to load the tour data for the tour provided as an argument
-function loadTour(tour, state, map, layers, bounds, panels) {
-    state.activeTour = tour;
-    state.activeTourMarkers = [];
-    state.currentStop = -1; // Reset the stop index when the tour is updated
-
-    // Clear the route and marker layers
-    layers.route.clearLayers();
-    layers.markers.clearLayers();
-
-    // Add the tour route image to the route layer
-    L.imageOverlay(tour.routeFilePath, bounds, {
-        interactive: false,
-    }).addTo(layers.route);
-
-    // Add the tour stops as markers on the marker layer
-    tour.stops.forEach((stop, index) => {
-        const marker = L.marker([stop.lat, stop.lng], {
-            icon: getStopIcon(stop, false),
-        }).addTo(layers.markers);
-
-        // Update the activeTourMarkers array with the new marker
-        state.activeTourMarkers.push(marker);
-
-        // Attach a tooltip to the marker - effectively acts as mouseover and mouseout events in one
-        marker.bindTooltip(`<strong>${stop.name}</strong>`, {
-            direction: "top",
-            offset: stop.icon.unselectedPath ? [1, -41] : [-14, -11],
-        });
-
-        // Attach a click event listener to update the sidebar when the marker is clicked
-        marker.on("click", () => {
-            updateSidebarContent(index, state, map);
-            showPanel("tour", panels, state);
-        });
-    });
-}
-
+// ========== Sidebar ==========
 // Function to hide all panels except the currently selected one
 function showPanel(name, panels, state) {
     Object.values(panels).forEach((panel) => (panel.hidden = true));
@@ -189,6 +152,44 @@ function updateSidebarContent(stopIndex, state, map) {
 
     // Replace the child elements of the div with the new content
     sidebarTextContainer.replaceChildren(...paraNodes);
+}
+
+// Function to load the tour data for the tour provided as an argument
+function loadTour(tour, state, map, layers, bounds, panels) {
+    state.activeTour = tour;
+    state.activeTourMarkers = [];
+    state.currentStop = -1; // Reset the stop index when the tour is updated
+
+    // Clear the route and marker layers
+    layers.route.clearLayers();
+    layers.markers.clearLayers();
+
+    // Add the tour route image to the route layer
+    L.imageOverlay(tour.routeFilePath, bounds, {
+        interactive: false,
+    }).addTo(layers.route);
+
+    // Add the tour stops as markers on the marker layer
+    tour.stops.forEach((stop, index) => {
+        const marker = L.marker([stop.lat, stop.lng], {
+            icon: getStopIcon(stop, false),
+        }).addTo(layers.markers);
+
+        // Update the activeTourMarkers array with the new marker
+        state.activeTourMarkers.push(marker);
+
+        // Attach a tooltip to the marker - effectively acts as mouseover and mouseout events in one
+        marker.bindTooltip(`<strong>${stop.name}</strong>`, {
+            direction: "top",
+            offset: stop.icon.unselectedPath ? [1, -41] : [-14, -11],
+        });
+
+        // Attach a click event listener to update the sidebar when the marker is clicked
+        marker.on("click", () => {
+            updateSidebarContent(index, state, map);
+            showPanel("tour", panels, state);
+        });
+    });
 }
 
 // Function to toggle the value of markerPlacementMode. Also hides/shows the relevant layers depedning on the value of markerPlacementMode
