@@ -259,7 +259,8 @@ function renderPlacedMarkerJSON(placedMarkers) {
         buildPlacedMarkerJSON(placedMarkers);
 }
 
-// Function to initialize the application after the configuration data has been loaded
+// ========== App entry point ==========
+// Function to initialize the application
 async function init() {
     // Variable to store state values of the map
     const state = {
