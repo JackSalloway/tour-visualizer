@@ -496,8 +496,8 @@ async function init() {
         sidebarHandle.classList.remove("dragging"); // Update styles
         document.body.style.userSelect = ""; // Allow the user to select text
 
-        // Check if a stop is selected
-        if (state.currentStop !== -1) {
+        // Check if a stop is selected and marker placement mode is not enabled
+        if (state.currentStop !== -1 && !state.markerPlacementMode) {
             // Centre the map container on the current stop
             const currentStopData = state.activeTour.stops[state.currentStop];
             map.panTo([currentStopData.lat, currentStopData.lng], {
