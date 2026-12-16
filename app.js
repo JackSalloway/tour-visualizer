@@ -52,6 +52,13 @@ function showPanel(name, panels, state) {
     state.currentPanel = name;
 }
 
+// Function to reset all the stop icons back to the unselected versions
+function resetStopIcons(markers, stops) {
+    markers.forEach((marker, i) => {
+        marker.setIcon(getStopIcon(stops[i], false));
+    });
+}
+
 // Function to initialize the application after the configuration data has been loaded
 async function init() {
     const state = {
@@ -164,13 +171,6 @@ async function init() {
                 updateSidebarContent(index);
                 showPanel("tour", panels, state);
             });
-        });
-    }
-
-    // Function to reset all the stop icons back to the unselected versions
-    function resetStopIcons() {
-        state.activeTourMarkers.forEach((marker, i) => {
-            marker.setIcon(getStopIcon(state.activeTour.stops[i], false));
         });
     }
 
@@ -346,7 +346,7 @@ async function init() {
         if (state.currentStop !== -1 || state.markerPlacementMode) {
             if (state.markerPlacementMode) setMarkerPlacementMode(false); // Set marker placement mode to false
             state.currentStop = -1;
-            resetStopIcons();
+            resetStopIcons(state.activeTourMarkers, state.activeTour.stops);
             showPanel("welcome", panels, state);
 
             // Return the map back to the centre of the map container
@@ -444,7 +444,7 @@ async function init() {
             state.currentStop = -1;
 
             // Set each markers icon to the unselected version
-            resetStopIcons();
+            resetStopIcons(state.activeTourMarkers, state.activeTour.stops);
 
             showPanel("end", panels, state);
         } else updateSidebarContent(state.currentStop + 1);
