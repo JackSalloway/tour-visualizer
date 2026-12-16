@@ -64,17 +64,24 @@ The app allows for creating new tours on an image by using `Marker Placement Mod
 
     ![Placing markers in Marker Placement Mode and copying the generated JSON](docs/adding_markers_and_copying_JSON.gif)
 
-5. Add the new copied array to the `tours` array in your `config.json` file as shown in the GIF below. You can run the file through a json checker to check the syntax is correct
+5. Add the new copied object to the `tours` array in your `config.json` file as shown in the GIF below. You can run the file through a json checker to check the syntax is correct
 
     ![Adding a new tour object to the tours array](docs/adding_a_new_tour_object_to_the_tours_array.gif)
 
-6. Update the content values of the new array to render your tour information
+6. Update the content values of the new object to render your tour information
+    - `name`: replace `"New Tour"` with the name of your tour
+    - `routeFilePath`: add the file path for the route lines
+    - `stops[].name`: replace the name value (`"Stop 1"`, `"Stop 2"` ...) for each of the stops
+    - `stops[].icon`: add the file path for both icon options (selected and unselected) for each of the stops. Custom icons are optional
+    - `stops[].image`: add the file path and alternate text for each of the stops. Images are optional
+    - `stops[].text`: populate the text array with scripts and relevant information. Ensure the type value is set to either `"script"` or `"information"`
 
 ### How the config file is organised
 
 The file has three main parts:
 
 - `image`: the image of your tour.
+- `image`: the image of your brand logo.
 - `tours`: a list of tours. Each tour has a list of stops.
 
 #### image
@@ -89,7 +96,7 @@ The file has three main parts:
 
 | Field      | What it does                                                                           |
 | ---------- | -------------------------------------------------------------------------------------- |
-| `filePath` | Where the your logo image is stored. Shown in the top right corner of the map          |
+| `filePath` | Where the logo image is stored. Shown in the top right corner of the map               |
 | `altText`  | Alternative text to give a short description of the logo image for screen-reader users |
 
 #### tours
@@ -114,6 +121,8 @@ The file has three main parts:
 | `image.path`          | Path to the image for the stop. Leave as "" if there is no image                                                                                                |
 | `image.altText`       | Alternative text to give a short description of the stop image for screen-reader users                                                                          |
 | `text`                | A list of text to display in the sidebar when the stop is selected. Informs the user of the script related to the stop and any information that might be useful |
+
+> **Marker icon size:** custom marker SVGs are displayed at 25 x 41px, with the bottom centre of the icon placed on the stop position. Design your icons at this size so they are placed correctly on the map
 
 #### Text types
 
