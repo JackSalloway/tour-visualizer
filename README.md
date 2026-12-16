@@ -4,7 +4,19 @@ An interactive web application for tour guide training. Partitions the screen in
 
 ## Contents
 
--[Technologies and dependencies](#technologies-and-dependencies) -[Project structure](#project-structure) -[First time set up](#first-time-set-up) -[Running the app locally](#running-the-app-locally) -[Hosting on existing infrastructure](#hosting-on-existing-infrastructure) -[Updating the tour contnent](#updating-the-tour-content) -[Creating new tours](#creating-new-tours) -[How the config file is organised](#how-the-config-file-is-organised) -[image](#image) -[logo](#logo) -[tours](#tours) -[stops](#stops) -[Text types](#text-types)
+- [Technologies and dependencies](#technologies-and-dependencies)
+- [Project structure](#project-structure)
+- [First time set up](#first-time-set-up)
+    - [Running the app locally](#running-the-app-locally)
+    - [Hosting on existing infrastructure](#hosting-on-existing-infrastructure)
+- [Updating the tour contnent](#updating-the-tour-content)
+    - [Creating new tours](#creating-new-tours)
+    - [How the config file is organised](#how-the-config-file-is-organised)
+        - [image](#image)
+        - [logo](#logo)
+        - [tours](#tours)
+        - [stops](#stops)
+        - [Text types](#text-types)
 
 ## Technologies and dependencies
 
