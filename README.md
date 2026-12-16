@@ -2,6 +2,18 @@
 
 Simple interactive map built with Leaflet. The main section shows the map featuring markers at points of interest and a sidebar displays the relevant information for the currently selected marker.
 
+## Technologies and dependencies
+
+| Technology                              | What it is used for                                       |
+| --------------------------------------- | --------------------------------------------------------- |
+| HTML                                    | Page structure                                            |
+| CSS                                     | Page Styles and layout                                    |
+| JavaScript                              | Fetching data from the config file, handling interactions |
+| [Leaflet 1.9.4](https://leafletjs.com/) | Displays the map image and markers                        |
+| [Adobe Fonts](https://fonts.adobe.com/) | Provides the required fonts                               |
+
+> **Internet connection required:** Leaflet and the fonts are loaded from external CDNs, so the app needs an internet connection to work. Without one the map won't load and fonts will revert back to the defalult font
+
 ## Project structure
 
 ```text
