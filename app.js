@@ -1,3 +1,4 @@
+// ========== Map setup ==========
 // Custom class that extends the Leaflet Control class to allow for easy addition of elements to the corners of the map
 class CornerControl extends L.Control {
     // Override the onAdd method and return an element to be added to the map
@@ -26,6 +27,15 @@ class CornerControl extends L.Control {
 async function loadConfig() {
     const response = await fetch("config.json");
     return response.json();
+}
+
+// Function to create the layer groups for the route, tour stops, and placed markers. Returned as an object
+function createLayers(map) {
+    return {
+        route: L.layerGroup().addTo(map),
+        markers: L.layerGroup().addTo(map),
+        placedMarkers: L.layerGroup(), // Not added to the map until marker placement mode is enabled
+    };
 }
 
 // Function to load the tour data for the tour provided as an argument
@@ -64,15 +74,6 @@ function loadTour(tour, state, map, layers, bounds, panels) {
             showPanel("tour", panels, state);
         });
     });
-}
-
-// Function to create the layer groups for the route, tour stops, and placed markers. Returned as an object
-function createLayers(map) {
-    return {
-        route: L.layerGroup().addTo(map),
-        markers: L.layerGroup().addTo(map),
-        placedMarkers: L.layerGroup(), // Not added to the map until marker placement mode is enabled
-    };
 }
 
 // Function to set the icon for a stop.
