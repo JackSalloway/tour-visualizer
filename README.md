@@ -13,6 +13,9 @@ project-folder/
 ├── config.example.json
 ├── README.md
 ├── .gitignore
+├── docs
+    ├── adding_a_new_tour_object_to_the_tours_array.gif
+    └── adding_markers_and_copying_JSON.gif
 └── images/
     ├── map.jpg
     ├── brand_logo.png
@@ -59,11 +62,11 @@ The app allows for creating new tours on an image by using `Marker Placement Mod
 3. Click the map where the stop should be. A new stop will be created for you with the relevant lat and lng values.
 4. Once all stops have been created, click the `COPY JSON` button
 
-    ![Placing markers in Marker Placement Mode and copying the generated JSON](docs/adding%20markers%20and%20copying%20JSON.gif)
+    ![Placing markers in Marker Placement Mode and copying the generated JSON](docs/adding_markers_and_copying_JSON.gif)
 
 5. Add the new copied array to the `tours` array in your `config.json` file as shown in the GIF below. You can run the file through a json checker to check the syntax is correct
 
-    ![Adding a new tour object to the tours array](docs/adding%20a%20new%20tour%20object%20to%20the%20tours%20array.gif)
+    ![Adding a new tour object to the tours array](docs/adding_a_new_tour_object_to_the_tours_array.gif)
 
 6. Update the content values of the new array to render your tour information
 
