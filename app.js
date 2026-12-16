@@ -262,6 +262,10 @@ function renderPlacedMarkerJSON(placedMarkers) {
 // ========== App entry point ==========
 // Function to initialize the application
 async function init() {
+    // ----- Config and state -----
+    // Load the configuration data and use object destructuring to assign required data to variables
+    const { image, logo, tours } = await loadConfig();
+
     // Variable to store state values of the map
     const state = {
         markerPlacementMode: false, // State to toggle between placement mode and normal mode
@@ -280,15 +284,8 @@ async function init() {
         end: document.getElementById("end-container"),
         marker: document.getElementById("placed-markers-container"),
     };
-    const minSidebarWidth = 500; // Minimum width of the sidebar in pixels
-    const maxSidebarWidth = window.innerWidth * 0.5; // Maximum width of the sidebar in pixels
 
-    // Load the configuration data and use object destructuring to assign required data to variables
-    const { image, logo, tours } = await loadConfig();
-
-    // Set the default tour to the first tour in the tours array
-    state.activeTour = tours[0];
-
+    // ----- Map -----
     // Create an array of coordinates representing the boundaries of the map and store in a variable
     const bounds = [
         [0, 0], // Bottom left corner
@@ -309,6 +306,7 @@ async function init() {
     // Fit the map view to the bounds of the image overlay
     map.fitBounds(bounds);
 
+    // ----- Corner controls -----
     // Add content to the corners of the map using the CornerControl class
     // Top left corner
     new CornerControl({
@@ -330,92 +328,17 @@ async function init() {
         imageAlt: logo.altText,
     }).addTo(map);
 
+    // ----- Layers and default tour -----
     // Create the layer groups
     const layers = createLayers(map);
+
+    // Set the default tour to the first tour in the tours array
+    state.activeTour = tours[0];
 
     // Load the tour data for the default tour
     loadTour(state.activeTour, state, map, layers, bounds, panels);
 
-    // Allow the user to add markers by left clicking on the map when marker placement mode is enabled
-    map.on("click", (e) => {
-        if (!state.markerPlacementMode) return; // Do nothing if marker placement mode is not enabled
-        const marker = L.marker(e.latlng).addTo(layers.placedMarkers);
-        state.placedMarkers.push(marker);
-        renderPlacedMarkerJSON(state.placedMarkers); // Update the sidebar content with the new list of markers
-    });
-
-    // Allow the user to toggle marker placement mode by pressing the M key
-    map.on("keydown", (e) => {
-        if (e.originalEvent.key.toLowerCase() === "m") {
-            setMarkerPlacementMode(
-                !state.markerPlacementMode,
-                state,
-                panels,
-                map,
-                layers,
-            ); // Toggle marker placement mode
-        }
-    });
-
-    // Add document event listener
-    document.addEventListener("keydown", (e) => {
-        if (e.key.toLowerCase() !== "r") return; // Early return if the key is not the r key
-
-        // Only return the the welcome page if a stop is selected or marker placement mode is enabled
-        if (state.currentStop !== -1 || state.markerPlacementMode) {
-            if (state.markerPlacementMode)
-                setMarkerPlacementMode(false, state, panels, map, layers); // Set marker placement mode to false
-            state.currentStop = -1;
-            resetStopIcons(state.activeTourMarkers, state.activeTour.stops);
-            showPanel("welcome", panels, state);
-
-            // Return the map back to the centre of the map container
-            map.flyTo([image.height / 2, image.width / 2], -2, {
-                animate: true,
-                duration: 1,
-            });
-        }
-    });
-
-    // Add event listeners to the sidebar handle to allow the user to resize it
-    const sidebarHandle = document.getElementById("resize-handle");
-    // Pointer down event to initiate the resizing of the sidebar when the handle is clicked
-    sidebarHandle.addEventListener("pointerdown", (e) => {
-        sidebarHandle.setPointerCapture(e.pointerId); // Capture the pointer id in the sidebar handle
-        sidebarHandle.classList.add("dragging"); // Update styles
-        document.body.style.userSelect = "none"; // Prevent the user from selecting text
-    });
-
-    // Pointer move event to resize the sidebar when the handle is dragged
-    sidebarHandle.addEventListener("pointermove", (e) => {
-        if (!sidebarHandle.hasPointerCapture(e.pointerId)) return; // Ignore mouse movement if the pointer is not captured
-
-        const newWidth = window.innerWidth - e.clientX; // Calculate the new width of the sidebar based on the mouse position
-
-        // Clamp the new width between the sidebar minimum and maximum width values
-        const clamped = Math.min(
-            Math.max(newWidth, minSidebarWidth),
-            maxSidebarWidth,
-        );
-
-        // Update the CSS variable to set the sidebar width
-        document.documentElement.style.setProperty(
-            "--sidebar-width",
-            `${clamped}px`,
-        );
-
-        // Invalidate the map size to update the layout
-        map.invalidateSize();
-    });
-
-    // Pointer up event to stop resizing the sidebar when the handle is released
-    sidebarHandle.addEventListener("pointerup", (e) => {
-        sidebarHandle.releasePointerCapture(e.pointerId); // Release the pointer capture
-        sidebarHandle.classList.remove("dragging"); // Update styles
-        document.body.style.userSelect = ""; // Allow the user to select text
-        map.fitBounds(bounds, { animate: true }); // Fit the map to the bounds of the image overlay (sets the map back to the centre of its container)
-    });
-
+    // ----- Tour selection -----
     const tourSelector = document.getElementById("tour-selector");
     tours.forEach((tour, index) => {
         // Create the label element
@@ -442,6 +365,7 @@ async function init() {
         tourSelector.appendChild(label);
     });
 
+    // ----- Tour navigation buttons -----
     const startTourButton = document.getElementById("start-tour-button");
     startTourButton.addEventListener("click", (e) => {
         updateSidebarContent(0, state, map);
@@ -477,6 +401,29 @@ async function init() {
         showPanel("welcome", panels, state);
     });
 
+    // ----- Marker placement mode -----
+    // Allow the user to toggle marker placement mode by pressing the M key
+    map.on("keydown", (e) => {
+        if (e.originalEvent.key.toLowerCase() === "m") {
+            setMarkerPlacementMode(
+                !state.markerPlacementMode,
+                state,
+                panels,
+                map,
+                layers,
+            ); // Toggle marker placement mode
+        }
+    });
+
+    // Allow the user to add markers by left clicking on the map when marker placement mode is enabled
+    map.on("click", (e) => {
+        if (!state.markerPlacementMode) return; // Do nothing if marker placement mode is not enabled
+        const marker = L.marker(e.latlng).addTo(layers.placedMarkers);
+        state.placedMarkers.push(marker);
+        renderPlacedMarkerJSON(state.placedMarkers); // Update the sidebar content with the new list of markers
+    });
+
+    // Allow the user to copy the placed marker values when clicking the copy json button
     const copyJSONButton = document.getElementById("copy-json-button");
     copyJSONButton.addEventListener("click", async () => {
         await navigator.clipboard.writeText(
@@ -484,6 +431,71 @@ async function init() {
         );
         copyJSONButton.textContent = "Copied!";
         setTimeout(() => (copyJSONButton.textContent = "Copy JSON"), 1500);
+    });
+
+    // ----- Return to welcome panel -----
+    // Add document event listener
+    document.addEventListener("keydown", (e) => {
+        if (e.key.toLowerCase() !== "r") return; // Early return if the key is not the r key
+
+        // Only return the welcome page if a stop is selected or marker placement mode is enabled
+        if (state.currentStop !== -1 || state.markerPlacementMode) {
+            if (state.markerPlacementMode)
+                setMarkerPlacementMode(false, state, panels, map, layers); // Set marker placement mode to false
+            state.currentStop = -1;
+            resetStopIcons(state.activeTourMarkers, state.activeTour.stops);
+            showPanel("welcome", panels, state);
+
+            // Return the map back to the centre of the map container
+            map.flyTo([image.height / 2, image.width / 2], -2, {
+                animate: true,
+                duration: 1,
+            });
+        }
+    });
+
+    // ----- Sidebar resize -----
+    const minSidebarWidth = 500; // Minimum width of the sidebar in pixels
+    const maxSidebarWidth = window.innerWidth * 0.5; // Maximum width of the sidebar in pixels
+
+    const sidebarHandle = document.getElementById("resize-handle");
+
+    // Add event listeners to the sidebar handle to allow the user to resize it
+    // Pointer down event to initiate the resizing of the sidebar when the handle is clicked
+    sidebarHandle.addEventListener("pointerdown", (e) => {
+        sidebarHandle.setPointerCapture(e.pointerId); // Capture the pointer id in the sidebar handle
+        sidebarHandle.classList.add("dragging"); // Update styles
+        document.body.style.userSelect = "none"; // Prevent the user from selecting text
+    });
+
+    // Pointer move event to resize the sidebar when the handle is dragged
+    sidebarHandle.addEventListener("pointermove", (e) => {
+        if (!sidebarHandle.hasPointerCapture(e.pointerId)) return; // Ignore mouse movement if the pointer is not captured
+
+        const newWidth = window.innerWidth - e.clientX; // Calculate the new width of the sidebar based on the mouse position
+
+        // Clamp the new width between the sidebar minimum and maximum width values
+        const clamped = Math.min(
+            Math.max(newWidth, minSidebarWidth),
+            maxSidebarWidth,
+        );
+
+        // Update the CSS variable to set the sidebar width
+        document.documentElement.style.setProperty(
+            "--sidebar-width",
+            `${clamped}px`,
+        );
+
+        // Invalidate the map size to update the layout
+        map.invalidateSize();
+    });
+
+    // Pointer up event to stop resizing the sidebar when the handle is released
+    sidebarHandle.addEventListener("pointerup", (e) => {
+        sidebarHandle.releasePointerCapture(e.pointerId); // Release the pointer capture
+        sidebarHandle.classList.remove("dragging"); // Update styles
+        document.body.style.userSelect = ""; // Allow the user to select text
+        map.fitBounds(bounds, { animate: true }); // Fit the map to the bounds of the image overlay (sets the map back to the centre of its container)
     });
 }
 
