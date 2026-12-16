@@ -93,7 +93,7 @@ The app allows for creating new tours on an image by using `Marker Placement Mod
 The file has three main parts:
 
 - `image`: the image of your tour.
-- `image`: the image of your brand logo.
+- `logo`: the image of your brand logo.
 - `tours`: a list of tours. Each tour has a list of stops.
 
 #### image
