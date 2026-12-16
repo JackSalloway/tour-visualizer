@@ -14,8 +14,8 @@ project-folder/
 ├── README.md
 ├── .gitignore
 ├── docs
-    ├── adding_a_new_tour_object_to_the_tours_array.gif
-    └── adding_markers_and_copying_JSON.gif
+│   ├── adding_a_new_tour_object_to_the_tours_array.gif
+│   └── adding_markers_and_copying_JSON.gif
 └── images/
     ├── map.jpg
     ├── brand_logo.png
