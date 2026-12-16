@@ -98,6 +98,12 @@ function buildPlacedMarkerJSON(placedMarkers) {
     return JSON.stringify(tourData, null, 4); // Return the formatted JSON string with indentation
 }
 
+// Function to update the sidebar content when marker placement mode is enabled. Called when a marker is added to the map
+function renderPlacedMarkerJSON(placedMarkers) {
+    document.getElementById("placed-markers-json").value =
+        buildPlacedMarkerJSON(placedMarkers);
+}
+
 // Function to initialize the application after the configuration data has been loaded
 async function init() {
     const state = {
@@ -297,12 +303,6 @@ async function init() {
         sidebarTextContainer.replaceChildren(...paraNodes);
     }
 
-    // Function to update the sidebar content when marker placement mode is enabled. Called when a marker is added to the map
-    function renderPlacedMarkers() {
-        document.getElementById("placed-markers-json").value =
-            buildPlacedMarkerJSON(state.placedMarkers);
-    }
-
     // Function to toggle the value of markerPlacementMode. Also hides/shows the relevant layers depedning on the value of markerPlacementMode
     function setMarkerPlacementMode(enabled) {
         state.markerPlacementMode = enabled; // Toggle the value of markerPlacementMode
@@ -328,7 +328,7 @@ async function init() {
         if (!state.markerPlacementMode) return; // Do nothing if marker placement mode is not enabled
         const marker = L.marker(e.latlng).addTo(placedMarkerLayer);
         state.placedMarkers.push(marker);
-        renderPlacedMarkers(); // Update the sidebar content with the new list of markers
+        renderPlacedMarkerJSON(state.placedMarkers); // Update the sidebar content with the new list of markers
     });
 
     // Allow the user to toggle marker placement mode by pressing the M key
