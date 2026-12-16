@@ -78,8 +78,6 @@ The app loads `config.json` using `fetch()` so will need a local web server to f
 
 All the tour content exists in one file, `config.json`. This includes the map image, the tours, the stops and the text users will see. The tour content can be updated by managing this file.
 
-The `images` folder is also not stored in this repository and will need to be recreated when setting up the app. Refer to the Project structure section for guidance on file layout.
-
 ### Creating new tours
 
 The app allows for creating new tours on an image by using `Marker Placement Mode`. This changes how interacting with the map works, by enabling you to click it and place a stop.
