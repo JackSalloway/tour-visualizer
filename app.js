@@ -52,6 +52,89 @@ function showPanel(name, panels, state) {
     state.currentPanel = name;
 }
 
+// Function to update the value of the sidebar when a tour is started, marker is clicked, or the next/previous stop button is clicked
+function updateSidebarContent(stopIndex, state, map) {
+    state.currentStop = stopIndex; // Update the value of current stop
+
+    // Set each markers icon, setting the current stops icon as its selected version
+    state.activeTourMarkers.forEach((marker, i) => {
+        marker.setIcon(
+            getStopIcon(state.activeTour.stops[i], i === state.currentStop),
+        );
+    });
+
+    const currentStopData = state.activeTour.stops[stopIndex];
+    const tourInformationContainer = document.getElementById(
+        "tour-information-container",
+    );
+    const tourInformationHeader = document.getElementById(
+        "tour-information-header",
+    );
+    const tourInformationTime = document.getElementById(
+        "tour-information-time",
+    );
+    let stopImage = document.getElementById("stop-image");
+
+    // Disable the previous stop button if this is the first stop on the tour
+    document.getElementById("previous-stop-button").disabled = stopIndex === 0;
+
+    // Update the text content of the header
+    tourInformationHeader.textContent = currentStopData.name;
+
+    // Update the value of the time information paragraph
+    tourInformationTime.textContent = currentStopData.approximateTime;
+
+    // Use a ternary operator to hide the time information paragraph if the current stop does not have an approximate time value
+    tourInformationTime.textContent === ""
+        ? (tourInformationTime.style.display = "none")
+        : (tourInformationTime.style.display = "block");
+
+    // Check if the stop has an image
+    if (currentStopData.image.path) {
+        // Check if the image element already exists, create it if not
+        if (!stopImage) {
+            stopImage = document.createElement("img");
+            stopImage.id = "stop-image";
+            tourInformationContainer.prepend(stopImage);
+        }
+
+        // Update the image src value
+        stopImage.src = currentStopData.image.path;
+        stopImage.alt = currentStopData.image.altText;
+    } else if (stopImage) {
+        stopImage.remove(); // Remove the image element if its in the DOM but the current stop doesn't have an image path value
+    }
+
+    // Assign the div element that will contain the information text to a variable
+    let sidebarTextContainer = document.getElementById(
+        "tour-information-text-container",
+    );
+
+    // Create a list of paragraph elements for the current stop
+    const paraNodes = currentStopData.text.map((text) => {
+        // Set the text value
+        const para = document.createElement("p");
+
+        para.textContent = text.value;
+
+        // Set the style values
+        text.type === "script"
+            ? para.classList.add("script")
+            : para.classList.add("information");
+
+        return para;
+    });
+
+    // Pan the map to centre on the current stop
+    map.panTo([currentStopData.lat, currentStopData.lng], {
+        animate: false,
+        duration: 1,
+    });
+
+    // Replace the child elements of the div with the new content
+    sidebarTextContainer.replaceChildren(...paraNodes);
+}
+
 // Function to reset all the stop icons back to the unselected versions
 function resetStopIcons(markers, stops) {
     markers.forEach((marker, i) => {
@@ -213,94 +296,10 @@ async function init() {
 
             // Attach a click event listener to update the sidebar when the marker is clicked
             marker.on("click", () => {
-                updateSidebarContent(index);
+                updateSidebarContent(index, state, map);
                 showPanel("tour", panels, state);
             });
         });
-    }
-
-    // Function to update the value of the sidebar when a marker is clicked, or the next stop button is clicked
-    function updateSidebarContent(stopIndex) {
-        state.currentStop = stopIndex; // Update the value of current stop
-
-        // Set each markers icon, setting the current stops icon as its selected version
-        state.activeTourMarkers.forEach((marker, i) => {
-            marker.setIcon(
-                getStopIcon(state.activeTour.stops[i], i === state.currentStop),
-            );
-        });
-
-        const currentStopData = state.activeTour.stops[stopIndex];
-        const tourInformationContainer = document.getElementById(
-            "tour-information-container",
-        );
-        const tourInformationHeader = document.getElementById(
-            "tour-information-header",
-        );
-        const tourInformationTime = document.getElementById(
-            "tour-information-time",
-        );
-        let stopImage = document.getElementById("stop-image");
-
-        // Disable the previous stop button if this is the first stop on the tour
-        document.getElementById("previous-stop-button").disabled =
-            stopIndex === 0;
-
-        // Update the text content of the header
-        tourInformationHeader.textContent = currentStopData.name;
-
-        // Update the value of the time information paragraph
-        tourInformationTime.textContent = currentStopData.approximateTime;
-
-        // Use a ternary operator to hide the time information paragraph if the current stop does not have an approximate time value
-        tourInformationTime.textContent === ""
-            ? (tourInformationTime.style.display = "none")
-            : (tourInformationTime.style.display = "block");
-
-        // Check if the stop has an image
-        if (currentStopData.image.path) {
-            // Check if the image element already exists, create it if not
-            if (!stopImage) {
-                stopImage = document.createElement("img");
-                stopImage.id = "stop-image";
-                tourInformationContainer.prepend(stopImage);
-            }
-
-            // Update the image src value
-            stopImage.src = currentStopData.image.path;
-            stopImage.alt = currentStopData.image.altText;
-        } else if (stopImage) {
-            stopImage.remove(); // Remove the image element if its in the DOM but the current stop doesn't have an image path value
-        }
-
-        // Assign the div element that will contain the information text to a variable
-        let sidebarTextContainer = document.getElementById(
-            "tour-information-text-container",
-        );
-
-        // Create a list of paragraph elements for the current stop
-        const paraNodes = currentStopData.text.map((text) => {
-            // Set the text value
-            const para = document.createElement("p");
-
-            para.textContent = text.value;
-
-            // Set the style values
-            text.type === "script"
-                ? para.classList.add("script")
-                : para.classList.add("information");
-
-            return para;
-        });
-
-        // Pan the map to centre on the current stop
-        map.panTo([currentStopData.lat, currentStopData.lng], {
-            animate: false,
-            duration: 1,
-        });
-
-        // Replace the child elements of the div with the new content
-        sidebarTextContainer.replaceChildren(...paraNodes);
     }
 
     // Function to toggle the value of markerPlacementMode. Also hides/shows the relevant layers depedning on the value of markerPlacementMode
@@ -423,13 +422,14 @@ async function init() {
 
     const startTourButton = document.getElementById("start-tour-button");
     startTourButton.addEventListener("click", (e) => {
-        updateSidebarContent(0);
+        updateSidebarContent(0, state, map);
         showPanel("tour", panels, state);
     });
 
     const previousStopButton = document.getElementById("previous-stop-button");
     previousStopButton.addEventListener("click", (e) => {
-        if (state.currentStop > 0) updateSidebarContent(state.currentStop - 1);
+        if (state.currentStop > 0)
+            updateSidebarContent(state.currentStop - 1, state, map);
     });
 
     const nextStopButton = document.getElementById("next-stop-button");
@@ -447,7 +447,7 @@ async function init() {
             resetStopIcons(state.activeTourMarkers, state.activeTour.stops);
 
             showPanel("end", panels, state);
-        } else updateSidebarContent(state.currentStop + 1);
+        } else updateSidebarContent(state.currentStop + 1, state, map);
     });
 
     const endTourButton = document.getElementById("end-tour-button");
