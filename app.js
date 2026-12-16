@@ -256,6 +256,7 @@ function renderPlacedMarkerJSON(placedMarkers) {
 
 // Function to initialize the application after the configuration data has been loaded
 async function init() {
+    // Variable to store state values of the map
     const state = {
         markerPlacementMode: false, // State to toggle between placement mode and normal mode
         placedMarkers: [], // State to store references to the markers placed in placement mode
