@@ -69,7 +69,7 @@ The app allows for creating new tours on an image by using `Marker Placement Mod
 
 ### How the config file is organised
 
-The file has two main parts:
+The file has three main parts:
 
 - `image`: the image of your tour.
 - `tours`: a list of tours. Each tour has a list of stops.
