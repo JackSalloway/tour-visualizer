@@ -154,6 +154,7 @@ function updateSidebarContent(stopIndex, state, map) {
     sidebarTextContainer.replaceChildren(...paraNodes);
 }
 
+// ========== Tours ==========
 // Function to load the tour data for the tour provided as an argument
 function loadTour(tour, state, map, layers, bounds, panels) {
     state.activeTour = tour;
