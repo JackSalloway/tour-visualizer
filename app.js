@@ -151,6 +151,26 @@ function resetStopIcons(markers, stops) {
     });
 }
 
+// Function to toggle the value of markerPlacementMode. Also hides/shows the relevant layers depedning on the value of markerPlacementMode
+function setMarkerPlacementMode(enabled, state, panels, map, layers) {
+    state.markerPlacementMode = enabled; // Toggle the value of markerPlacementMode
+
+    if (enabled) {
+        state.previousPanel = state.currentPanel;
+        showPanel("marker", panels, state);
+        map.getContainer().style.cursor = "crosshair";
+        map.removeLayer(layers.route); // Hide the tour route lines
+        map.removeLayer(layers.markers); // Hide the tour stops
+        map.addLayer(layers.placedMarkers); // Show the user placed markers
+    } else {
+        showPanel(state.previousPanel, panels, state);
+        map.getContainer().style.cursor = "";
+        map.removeLayer(layers.placedMarkers); // Hide the placed markers
+        map.addLayer(layers.route); // Show the tour route lines
+        map.addLayer(layers.markers); // Show the tour stops
+    }
+}
+
 // Function to produce a JSON array with the values of placed markers
 function buildPlacedMarkerJSON(placedMarkers) {
     // Map over the array to produce an array of formatted values for each marker
@@ -309,26 +329,6 @@ async function init() {
         });
     }
 
-    // Function to toggle the value of markerPlacementMode. Also hides/shows the relevant layers depedning on the value of markerPlacementMode
-    function setMarkerPlacementMode(enabled) {
-        state.markerPlacementMode = enabled; // Toggle the value of markerPlacementMode
-
-        if (enabled) {
-            state.previousPanel = state.currentPanel;
-            showPanel("marker", panels, state);
-            map.getContainer().style.cursor = "crosshair";
-            map.removeLayer(layers.route); // Hide the tour route lines
-            map.removeLayer(layers.markers); // Hide the tour stops
-            map.addLayer(layers.placedMarkers); // Show the user placed markers
-        } else {
-            showPanel(state.previousPanel, panels, state);
-            map.getContainer().style.cursor = "";
-            map.removeLayer(layers.placedMarkers); // Hide the placed markers
-            map.addLayer(layers.route); // Show the tour route lines
-            map.addLayer(layers.markers); // Show the tour stops
-        }
-    }
-
     // Allow the user to add markers by left clicking on the map when marker placement mode is enabled
     map.on("click", (e) => {
         if (!state.markerPlacementMode) return; // Do nothing if marker placement mode is not enabled
@@ -340,7 +340,13 @@ async function init() {
     // Allow the user to toggle marker placement mode by pressing the M key
     map.on("keydown", (e) => {
         if (e.originalEvent.key.toLowerCase() === "m") {
-            setMarkerPlacementMode(!state.markerPlacementMode); // Toggle marker placement mode
+            setMarkerPlacementMode(
+                !state.markerPlacementMode,
+                state,
+                panels,
+                map,
+                layers,
+            ); // Toggle marker placement mode
         }
     });
 
@@ -350,7 +356,8 @@ async function init() {
 
         // Only return the the welcome page if a stop is selected or marker placement mode is enabled
         if (state.currentStop !== -1 || state.markerPlacementMode) {
-            if (state.markerPlacementMode) setMarkerPlacementMode(false); // Set marker placement mode to false
+            if (state.markerPlacementMode)
+                setMarkerPlacementMode(false, state, panels, map, layers); // Set marker placement mode to false
             state.currentStop = -1;
             resetStopIcons(state.activeTourMarkers, state.activeTour.stops);
             showPanel("welcome", panels, state);
