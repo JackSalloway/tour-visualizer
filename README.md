@@ -7,12 +7,12 @@ Simple interactive map built with Leaflet. The main section shows the map featur
 | Technology                              | What it is used for                                       |
 | --------------------------------------- | --------------------------------------------------------- |
 | HTML                                    | Page structure                                            |
-| CSS                                     | Page Styles and layout                                    |
+| CSS                                     | Page styles and layout                                    |
 | JavaScript                              | Fetching data from the config file, handling interactions |
 | [Leaflet 1.9.4](https://leafletjs.com/) | Displays the map image and markers                        |
 | [Adobe Fonts](https://fonts.adobe.com/) | Provides the required fonts                               |
 
-> **Internet connection required:** Leaflet and the fonts are loaded from external CDNs, so the app needs an internet connection to work. Without one the map won't load and fonts will revert back to the defalult font
+> **Internet connection required:** Leaflet and the fonts are loaded from external CDNs, so the app needs an internet connection to work. Without one the map won't load and fonts will revert back to the default font
 
 ## Project structure
 
@@ -58,7 +58,7 @@ project-folder/
 
 ### Running the app locally
 
-The app loads `config.json` using `fetch()` so will need a local web server to function as intended. You can use the Live Server VS Code extension to do this.
+The app loads `config.json` using `fetch()` so it needs a local web server to function as intended. You can use the Live Server VS Code extension to do this.
 
 1. Install the Live Server extension in VS Code
 2. Open the project folder in VS Code
@@ -72,7 +72,7 @@ The app loads `config.json` using `fetch()` so will need a local web server to f
     - `styles.css`
     - `app.js`
     - `config.json`
-    - the full `images/` folder, including all sub folders
+    - the full `images/` folder, including all subfolders
 
 ## Updating the tour content
 
@@ -84,7 +84,7 @@ The app allows for creating new tours on an image by using `Marker Placement Mod
 
 1. Open the app and click the map (or select it with tab targeting)
 2. Press the M key to toggle marker placement mode
-3. Click the map where the stop should be. A new stop will be created for you with the relevant lat and lng values.
+3. Click the map where the stop should be. A new stop will be created for you with the relevant lat and lng values
 4. Once all stops have been created, click the `COPY JSON` button
 
     ![Placing markers in Marker Placement Mode and copying the generated JSON](docs/adding_markers_and_copying_JSON.gif)
@@ -105,7 +105,7 @@ The app allows for creating new tours on an image by using `Marker Placement Mod
 
 The file has three main parts:
 
-- `image`: the image of your tour.
+- `image`: the image of your map.
 - `logo`: the image of your brand logo.
 - `tours`: a list of tours. Each tour has a list of stops.
 
@@ -141,8 +141,8 @@ The file has three main parts:
 | `approximateTime`     | How much time should have elapsed from the start of the tour to a specific stop. Optional, leave it as "" to not display any text                               |
 | `lat`                 | The Y coordinate for the position of the stop on the map. In pixels from the bottom left corner of the map image                                                |
 | `lng`                 | The X coordinate for the position of the stop on the map. In pixels from the bottom left corner of the map image                                                |
-| `icon.selectedPath`   | Paths to the selected icon for the stop. Must be an SVG. Leave as "" to use the default icon. Used to represent the current selected stop                       |
-| `icon.unselectedPath` | Paths to the unselected icon for the stop. Must be an SVG. Leave as "" to use the default icon. Used to represent all currently unselected stops                |
+| `icon.selectedPath`   | Path to the selected icon for the stop. Must be an SVG. Leave as "" to use the default icon. Used to represent the current selected stop                        |
+| `icon.unselectedPath` | Path to the unselected icon for the stop. Must be an SVG. Leave as "" to use the default icon. Used to represent all currently unselected stops                 |
 | `image.path`          | Path to the image for the stop. Leave as "" if there is no image                                                                                                |
 | `image.altText`       | Alternative text to give a short description of the stop image for screen-reader users                                                                          |
 | `text`                | A list of text to display in the sidebar when the stop is selected. Informs the user of the script related to the stop and any information that might be useful |
