@@ -16,18 +16,14 @@ Simple interactive map built with Leaflet. The main section shows the map featur
 
 ## Project structure
 
+Only the following files are needed to run the app:
+
 ```text
 project-folder/
 ├── index.html
 ├── styles.css
 ├── app.js
 ├── config.json
-├── config.example.json
-├── README.md
-├── .gitignore
-├── docs
-│   ├── adding_a_new_tour_object_to_the_tours_array.gif
-│   └── adding_markers_and_copying_JSON.gif
 └── images/
     ├── map.jpg
     ├── brand_logo.png
