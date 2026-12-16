@@ -50,10 +50,11 @@ project-folder/
 
 ## First time set up
 
-1. Copy `config.example.json` and rename the copy to `config.json`.
-2. Create the file structure listed in the Project structure section.
-3. Add your images and marker SVGs to the relevant folders.
-4. Replace the example content within the new `config.json` file to reflect your tour content.
+1. Download the project from this repository
+2. Copy `config.example.json` and rename the copy to `config.json`.
+3. Create the file structure listed in the Project structure section.
+4. Add your images and marker SVGs to the relevant folders.
+5. Replace the example content within the new `config.json` file to reflect your tour content.
 
 ### Running the app locally
 
