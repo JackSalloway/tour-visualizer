@@ -193,6 +193,7 @@ function loadTour(tour, state, map, layers, bounds, panels) {
     });
 }
 
+// ========== Marker placement mode ==========
 // Function to toggle the value of markerPlacementMode. Also hides/shows the relevant layers depedning on the value of markerPlacementMode
 function setMarkerPlacementMode(enabled, state, panels, map, layers) {
     state.markerPlacementMode = enabled; // Toggle the value of markerPlacementMode
