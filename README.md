@@ -2,6 +2,10 @@
 
 An interactive web application for tour guide training. Partitions the screen into two sections: a map section to visualise tour content (routes and stops) and a sidebar to display relevant information for each stop (image, scripts, directions).
 
+## Contents
+
+-[Technologies and dependencies](#technologies-and-dependencies) -[Project structure](#project-structure) -[First time set up](#first-time-set-up) -[Running the app locally](#running-the-app-locally) -[Hosting on existing infrastructure](#hosting-on-existing-infrastructure) -[Updating the tour contnent](#updating-the-tour-content) -[Creating new tours](#creating-new-tours) -[How the config file is organised](#how-the-config-file-is-organised) -[image](#image) -[logo](#logo) -[tours](#tours) -[stops](#stops) -[Text types](#text-types)
+
 ## Technologies and dependencies
 
 | Technology                              | What it is used for                                       |
