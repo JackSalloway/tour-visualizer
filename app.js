@@ -28,6 +28,44 @@ async function loadConfig() {
     return response.json();
 }
 
+// Function to load the tour data for the tour provided as an argument
+function loadTour(tour, state, map, layers, bounds, panels) {
+    state.activeTour = tour;
+    state.activeTourMarkers = [];
+    state.currentStop = -1; // Reset the stop index when the tour is updated
+
+    // Clear the route and marker layers
+    layers.route.clearLayers();
+    layers.markers.clearLayers();
+
+    // Add the tour route image to the route layer
+    L.imageOverlay(tour.routeFilePath, bounds, {
+        interactive: false,
+    }).addTo(layers.route);
+
+    // Add the tour stops as markers on the marker layer
+    tour.stops.forEach((stop, index) => {
+        const marker = L.marker([stop.lat, stop.lng], {
+            icon: getStopIcon(stop, false),
+        }).addTo(layers.markers);
+
+        // Update the activeTourMarkers array with the new marker
+        state.activeTourMarkers.push(marker);
+
+        // Attach a tooltip to the marker - effectively acts as mouseover and mouseout events in one
+        marker.bindTooltip(`<strong>${stop.name}</strong>`, {
+            direction: "top",
+            offset: stop.icon.unselectedPath ? [1, -41] : [-14, -11],
+        });
+
+        // Attach a click event listener to update the sidebar when the marker is clicked
+        marker.on("click", () => {
+            updateSidebarContent(index, state, map);
+            showPanel("tour", panels, state);
+        });
+    });
+}
+
 // Function to create the layer groups for the route, tour stops, and placed markers. Returned as an object
 function createLayers(map) {
     return {
@@ -289,45 +327,7 @@ async function init() {
     const layers = createLayers(map);
 
     // Load the tour data for the default tour
-    loadTour(state.activeTour);
-
-    // Function to load the tour data for the tour provided as an argument
-    function loadTour(tour) {
-        state.activeTour = tour;
-        state.activeTourMarkers = [];
-        state.currentStop = -1; // Reset the stop index when the tour is updated
-
-        // Clear the route and marker layers
-        layers.route.clearLayers();
-        layers.markers.clearLayers();
-
-        // Add the tour route image to the route layer
-        L.imageOverlay(tour.routeFilePath, bounds, {
-            interactive: false,
-        }).addTo(layers.route);
-
-        // Add the tour stops as markers on the marker layer
-        tour.stops.forEach((stop, index) => {
-            const marker = L.marker([stop.lat, stop.lng], {
-                icon: getStopIcon(stop, false),
-            }).addTo(layers.markers);
-
-            // Update the activeTourMarkers array with the new marker
-            state.activeTourMarkers.push(marker);
-
-            // Attach a tooltip to the marker - effectively acts as mouseover and mouseout events in one
-            marker.bindTooltip(`<strong>${stop.name}</strong>`, {
-                direction: "top",
-                offset: stop.icon.unselectedPath ? [1, -41] : [-14, -11],
-            });
-
-            // Attach a click event listener to update the sidebar when the marker is clicked
-            marker.on("click", () => {
-                updateSidebarContent(index, state, map);
-                showPanel("tour", panels, state);
-            });
-        });
-    }
+    loadTour(state.activeTour, state, map, layers, bounds, panels);
 
     // Allow the user to add markers by left clicking on the map when marker placement mode is enabled
     map.on("click", (e) => {
@@ -422,7 +422,8 @@ async function init() {
         input.value = tour.name;
         input.checked = index === 0; // Set the first tour in the config file to be the default
         input.addEventListener("change", () => {
-            if (input.checked) loadTour(tour);
+            if (input.checked)
+                loadTour(tour, state, map, layers, bounds, panels);
         });
 
         // Create an element to display text
