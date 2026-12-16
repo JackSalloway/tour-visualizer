@@ -1,6 +1,6 @@
 # Tour Visualiser
 
-Simple interactive map built with Leaflet. The main section shows the map featuring markers at points of interest and a sidebar displays the relevant information for the currently selected marker.
+An interactive web application for tour guide training. Partitions the screen into two sections: a map section to visualise tour content (routes and stops) and a sidebar to display relevant information for each stop (image, scripts, directions).
 
 ## Technologies and dependencies
 
