@@ -47,13 +47,16 @@ function getStopIcon(stop, selected) {
 
 // Function to initialize the application after the configuration data has been loaded
 async function init() {
-    let markerPlacementMode = false; // Variable to toggle between placement mode and normal mode
-    let placedMarkers = []; // Variable to store references to the markers placed in placement mode
-    let currentStop = -1; // Variable to store the current stop index. -1 = no stop selected
-    let currentPanel = "welcome"; // Variabnle to store the current panel key
-    let previousPanel = "welcome"; // Variable to store the previous panel key
-    let activeTour; // Variable to store a reference to the current tour object
-    let activeTourMarkers = []; // Variable to store references to the markers for the active tour
+    const state = {
+        markerPlacementMode: false, // State to toggle between placement mode and normal mode
+        placedMarkers: [], // State to store references to the markers placed in placement mode
+        currentStop: -1, // State to store the current stop index. -1 = no stop selected
+        currentPanel: "welcome", // State to store the current panel key
+        previousPanel: "welcome", // State to store the previous panel key
+        activeTour, // State to store a reference to the current tour object
+        activeTourMarkers: [], // State to store references to the markers for the active tour
+    };
+
     // Variable to store references to each of the panels in the sidebar
     const panels = {
         welcome: document.getElementById("welcome-container"),
