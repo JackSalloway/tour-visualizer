@@ -28,6 +28,15 @@ async function loadConfig() {
     return response.json();
 }
 
+// Function to create the layer groups for the route, tour stops, and placed markers. Returned as an object
+function createLayers(map) {
+    return {
+        route: L.layerGroup().addTo(map),
+        markers: L.layerGroup().addTo(map),
+        placedMarkers: L.layerGroup(), // Not added to the map until marker placement mode is enabled
+    };
+}
+
 // Function to set the icon for a stop.
 function getStopIcon(stop, selected) {
     // Check if the marker is selected, and set its icon accordingly
@@ -256,10 +265,8 @@ async function init() {
         imageAlt: logo.altText,
     }).addTo(map);
 
-    // Create layer groups to store the route, tour stop markers, and placed markers. placedMarkerLayer is not added to the map initially, the user toggles between it and the markerLayer
-    const routeLayer = L.layerGroup().addTo(map);
-    const markerLayer = L.layerGroup().addTo(map);
-    const placedMarkerLayer = L.layerGroup();
+    // Create the layer groups
+    const layers = createLayers(map);
 
     // Load the tour data for the default tour
     loadTour(state.activeTour);
@@ -271,19 +278,19 @@ async function init() {
         state.currentStop = -1; // Reset the stop index when the tour is updated
 
         // Clear the route and marker layers
-        routeLayer.clearLayers();
-        markerLayer.clearLayers();
+        layers.route.clearLayers();
+        layers.markers.clearLayers();
 
         // Add the tour route image to the route layer
         L.imageOverlay(tour.routeFilePath, bounds, {
             interactive: false,
-        }).addTo(routeLayer);
+        }).addTo(layers.route);
 
         // Add the tour stops as markers on the marker layer
         tour.stops.forEach((stop, index) => {
             const marker = L.marker([stop.lat, stop.lng], {
                 icon: getStopIcon(stop, false),
-            }).addTo(markerLayer);
+            }).addTo(layers.markers);
 
             // Update the activeTourMarkers array with the new marker
             state.activeTourMarkers.push(marker);
@@ -310,22 +317,22 @@ async function init() {
             state.previousPanel = state.currentPanel;
             showPanel("marker", panels, state);
             map.getContainer().style.cursor = "crosshair";
-            map.removeLayer(routeLayer); // Hide the tour route lines
-            map.removeLayer(markerLayer); // Hide the tour stops
-            map.addLayer(placedMarkerLayer); // Show the user placed markers
+            map.removeLayer(layers.route); // Hide the tour route lines
+            map.removeLayer(layers.markers); // Hide the tour stops
+            map.addLayer(layers.placedMarkers); // Show the user placed markers
         } else {
             showPanel(state.previousPanel, panels, state);
             map.getContainer().style.cursor = "";
-            map.removeLayer(placedMarkerLayer); // Hide the placed markers
-            map.addLayer(routeLayer); // Show the tour route lines
-            map.addLayer(markerLayer); // Show the tour stops
+            map.removeLayer(layers.placedMarkers); // Hide the placed markers
+            map.addLayer(layers.route); // Show the tour route lines
+            map.addLayer(layers.markers); // Show the tour stops
         }
     }
 
     // Allow the user to add markers by left clicking on the map when marker placement mode is enabled
     map.on("click", (e) => {
         if (!state.markerPlacementMode) return; // Do nothing if marker placement mode is not enabled
-        const marker = L.marker(e.latlng).addTo(placedMarkerLayer);
+        const marker = L.marker(e.latlng).addTo(layers.placedMarkers);
         state.placedMarkers.push(marker);
         renderPlacedMarkerJSON(state.placedMarkers); // Update the sidebar content with the new list of markers
     });
