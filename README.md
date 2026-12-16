@@ -85,12 +85,7 @@ The app loads `config.json` using `fetch()` so it needs a local web server to fu
 ### Hosting on existing infrastructure
 
 1. Create a new folder for the app on the existing website. This serves as the project root
-2. Upload the following into the new folder, keeping the same layout shown in the project structure section:
-    - `index.html`
-    - `styles.css`
-    - `app.js`
-    - `config.json`
-    - the full `images/` folder, including all subfolders
+2. Upload the files listed in the Project structure section into the new folder, keeping the same layout.
 
 ## Updating the tour content
 
