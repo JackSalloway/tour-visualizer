@@ -38,6 +38,31 @@ function createLayers(map) {
     };
 }
 
+// ========== Stop icons ==========
+// Function to set the icon for a stop.
+function getStopIcon(stop, selected) {
+    // Check if the marker is selected, and set its icon accordingly
+    const iconPath = selected
+        ? stop.icon.selectedPath
+        : stop.icon.unselectedPath;
+
+    // Set the icon to the default leaflet version if there is no path in the config
+    if (!iconPath) return new L.Icon.Default();
+
+    return L.icon({
+        iconUrl: iconPath,
+        iconSize: [25, 41],
+        iconAnchor: [12.5, 41],
+    });
+}
+
+// Function to reset all the stop icons back to the unselected versions
+function resetStopIcons(markers, stops) {
+    markers.forEach((marker, i) => {
+        marker.setIcon(getStopIcon(stops[i], false));
+    });
+}
+
 // Function to load the tour data for the tour provided as an argument
 function loadTour(tour, state, map, layers, bounds, panels) {
     state.activeTour = tour;
@@ -73,23 +98,6 @@ function loadTour(tour, state, map, layers, bounds, panels) {
             updateSidebarContent(index, state, map);
             showPanel("tour", panels, state);
         });
-    });
-}
-
-// Function to set the icon for a stop.
-function getStopIcon(stop, selected) {
-    // Check if the marker is selected, and set its icon accordingly
-    const iconPath = selected
-        ? stop.icon.selectedPath
-        : stop.icon.unselectedPath;
-
-    // Set the icon to the default leaflet version if there is no path in the config
-    if (!iconPath) return new L.Icon.Default();
-
-    return L.icon({
-        iconUrl: iconPath,
-        iconSize: [25, 41],
-        iconAnchor: [12.5, 41],
     });
 }
 
@@ -181,13 +189,6 @@ function updateSidebarContent(stopIndex, state, map) {
 
     // Replace the child elements of the div with the new content
     sidebarTextContainer.replaceChildren(...paraNodes);
-}
-
-// Function to reset all the stop icons back to the unselected versions
-function resetStopIcons(markers, stops) {
-    markers.forEach((marker, i) => {
-        marker.setIcon(getStopIcon(stops[i], false));
-    });
 }
 
 // Function to toggle the value of markerPlacementMode. Also hides/shows the relevant layers depedning on the value of markerPlacementMode
