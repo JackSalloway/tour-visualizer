@@ -190,6 +190,15 @@ function loadTour(tour, state, map, layers, bounds, panels) {
             updateSidebarContent(index, state, map);
             showPanel("tour", panels, state);
         });
+
+        // Attach keydown event listener to update the sidebar if the stop is selected through the keyboard
+        marker.on("keydown", (e) => {
+            const key = e.originalEvent.key;
+            if (key === "Enter" || key === " ") {
+                updateSidebarContent(index, state, map);
+                showPanel("tour", panels, state);
+            }
+        });
     });
 }
 
