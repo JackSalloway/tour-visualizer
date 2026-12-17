@@ -445,7 +445,7 @@ async function init() {
     // ----- Return to welcome panel -----
     // Add document event listener
     document.addEventListener("keydown", (e) => {
-        if (e.key.toLowerCase() !== "r") return; // Early return if the key is not the r key
+        if (e.key !== "Escape") return; // Early return if the key is not the escape key
 
         // Only return the welcome page if a stop is selected or marker placement mode is enabled
         if (state.currentStop !== -1 || state.markerPlacementMode) {
